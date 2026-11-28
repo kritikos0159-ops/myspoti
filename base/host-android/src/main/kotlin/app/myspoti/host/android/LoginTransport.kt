@@ -75,7 +75,7 @@ internal class LoginTransport(private val view: WebView, private val cookieJar: 
         view.post {
             cookies.forEach { cookieJar().setCookie(ORIGIN, it) }
             cookieJar().flush()
-            AppLog.d("login transport code request -> $status")
+            android.util.Log.d("LoginTransport", "login transport code request -> $status")
             val reply = JSONObject().put("id", id).put("doc", doc).put("status", status).put("body", body)
             view.evaluateJavascript("window.__reveraLoginReply && window.__reveraLoginReply($reply)", null)
         }
