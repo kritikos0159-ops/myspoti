@@ -1,10 +1,6 @@
-# Builds and tests every push / pull request; a "v*" tag publishes signed APKs (arm64-v8a, armeabi-v7a)
-# as a GitHub release (the app's update check reads those releases).
-name: Android
-
 on:
-    workflow_dispatch:  
-    push:
+  workflow_dispatch:
+  push:
     branches: [master, main]
     tags: ["v*"]
   pull_request:
