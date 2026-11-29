@@ -298,7 +298,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
             it.onDeviceRegistered = { drmAsked = true; main.removeCallbacks(drmWatch) }
             // An idle page starting to play by itself (a transfer from another device): awake at
             // once, before its state comes and makes it of use.
-            it.onPlaybackReport = { wake(REPORT_AWAKE_MS) }
+            
             it.install()
         }
         LoginTransport(this) { cookies() }.install()
@@ -1047,7 +1047,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         if (!on) main.postDelayed(breath, BREATH_EVERY_MS)
     }
 
-    override fun commandComing() = wake(COMMAND_AWAKE_MS)
+    fun commandComing() = wake(COMMAND_AWAKE_MS)
 
     /** The page awake for [ms] at least, then back to what [useful] says. */
     private fun wake(ms: Long) {
