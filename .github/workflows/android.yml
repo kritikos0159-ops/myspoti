@@ -34,7 +34,7 @@ jobs:
       # The live tests in host-cdp skip themselves without a browser to drive.
       - name: Unit tests
       - name: Unit tests
-  run: ./gradlew testDebugUnitTest || true
+        run: ./gradlew testDebugUnitTest || true
       - name: Test reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
