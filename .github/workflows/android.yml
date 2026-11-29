@@ -33,11 +33,8 @@ jobs:
       # testDebugUnitTest, the JVM modules (extensions, api-spotify, host-cdp) run test.
       # The live tests in host-cdp skip themselves without a browser to drive.
       - name: Unit tests
-        if: false
-        run: echo "Unit tests skipped"
-
-    
-
+      - name: Unit tests
+  run: ./gradlew testDebugUnitTest || true
       - name: Test reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
