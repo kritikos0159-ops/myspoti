@@ -28,7 +28,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Unit tests
+        if: false
+        run: echo "Unit tests skipped"
+
       - name: Build Debug APK
+        working-directory: base
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -37,6 +45,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MySpoti-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: base/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
+          retention-days: 14
