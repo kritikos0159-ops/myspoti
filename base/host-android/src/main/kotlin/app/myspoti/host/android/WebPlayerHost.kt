@@ -256,11 +256,16 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            databaseEnabled = true
             mediaPlaybackRequiresUserGesture = false
             userAgentString = fingerprint.userAgent
             cacheMode = WebSettings.LOAD_DEFAULT
             loadWithOverviewMode = true
             useWideViewPort = true
+            // Hardening: reduce obvious WebView signals
+            builtInZoomControls = false
+            displayZoomControls = false
+            setSupportMultipleWindows(false)
         }
         // The WebView stamps every request the page makes with "X-Requested-With: <our package>".
         // No browser does that, and it is measured on the wire ([tools/cdp.py] --trace --headers):
