@@ -1049,7 +1049,13 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         useful = on
         applyAwake()
         main.removeCallbacks(breath)
-        if (!on) main.postDelayed(breath, BREATH_EVERY_MS)
+        main.removeCallbacks(playbackWatch)
+        if (on) {
+            silentStrikes = 0
+            main.postDelayed(playbackWatch, PLAYBACK_WATCH_MS)
+        } else {
+            main.postDelayed(breath, BREATH_EVERY_MS)
+        }
     }
 
     fun commandComing() = wake(COMMAND_AWAKE_MS)
@@ -1073,6 +1079,29 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         if (useful) return@Runnable
         wake(BREATH_MS)
         main.postDelayed(breath, BREATH_EVERY_MS)
+    }
+
+    /** While playing, periodically verify the page still has live media. Silent progress is recovered. */
+    private var silentStrikes = 0
+    private val playbackWatch: Runnable = Runnable {
+        if (!useful) return@Runnable
+        view.evaluateJavascript(PLAYBACK_ALIVE) { raw ->
+            val alive = raw == "true" || raw == "\"true\""
+            if (alive) {
+                silentStrikes = 0
+            } else {
+                silentStrikes++
+                AppLog.d("playback watchdog: no live media (strike $silentStrikes)")
+                if (silentStrikes >= 2) {
+                    silentStrikes = 0
+                    AppLog.d("playback watchdog: recovering silent playback")
+                    wake(REPORT_AWAKE_MS * 3)
+                    // Nudge any stalled media element to resume
+                    view.evaluateJavascript(RESUME_MEDIA, null)
+                }
+            }
+            if (useful) main.postDelayed(playbackWatch, PLAYBACK_WATCH_MS)
+        }
     }
 
     private fun applyAwake() {
@@ -1118,6 +1147,13 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         private const val REPORT_AWAKE_MS = 3_000L
         /** An idle page wakes this often (under the five minutes after which Chromium holds a hidden page to a timer a minute)... */
         private const val BREATH_EVERY_MS = 4 * 60_000L
+        /** How often to check that media is actually playing while useful. */
+        private const val PLAYBACK_WATCH_MS = 8_000L
+        /** True when the page has at least one media element that is playing with data. */
+        private const val PLAYBACK_ALIVE = "(() => { try { const m = window.__mspMedia; if (!m || !m.size) return false; for (const e of m) { if (!e.paused && !e.ended && e.readyState > 2 && e.volume > 0) return true; } return false; } catch (e) { return false; } })()"
+        /** Soft resume for stalled media elements without a full page reload. */
+        private const val RESUME_MEDIA = "(() => { try { const m = window.__mspMedia; if (!m) return; for (const e of m) { if (e.paused && !e.ended && e.readyState > 1) { e.play().catch(()=>{}); } } } catch (e) {} })()"
+
         /** ...for this long: the timers due run, and the hidden page's five minutes start again. */
         private const val BREATH_MS = 3_000L
         private const val LOAD_WATCH_MS = 4_000L
