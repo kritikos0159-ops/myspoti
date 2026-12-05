@@ -21,3 +21,6 @@ Build from this branch only when you want the hardened version.
 - While the page is marked useful (playing), a watchdog checks every 8s that a media element is actually playing.
 - After 2 consecutive silent checks it forces a wake and soft-resumes stalled media elements.
 - Addresses: progress continues but no sound, or playback dies after some time.
+
+## After-ad resume (2026-12-05)
+- When an ad is skipped and unmuted, if the page is still paused/silent, force playOn/resume so the song continues.
