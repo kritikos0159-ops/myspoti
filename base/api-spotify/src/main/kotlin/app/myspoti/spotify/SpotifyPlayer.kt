@@ -1804,7 +1804,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
             delay(400)
             val s = _state.value
             val media = runCatching { readMedia() }.getOrNull()
-            val needsPlay = s == null || s.isPaused || media == null || media.paused || (media.volume <= 0.01)
+            val needsPlay = s == null || s.isPaused || media == null || media.paused || media.level <= 0.01
             if (needsPlay) {
                 bridge.logger?.invoke("after ad: still silent/paused, resuming next song")
                 // Ensure volume is restored a second time in case the page set it during the gap
