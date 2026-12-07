@@ -1142,13 +1142,13 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
          */
         private val RETRY_PAGE_MS = longArrayOf(2_000, 5_000, 15_000, 30_000, 60_000, 120_000, 300_000, 600_000)
         /** A command keeps an idle page awake this long (its answer, the page's work after it). */
-        private const val COMMAND_AWAKE_MS = 10_000L
+        private const val COMMAND_AWAKE_MS = 6_000L
         /** A playback report of the page's own keeps it awake this long (its state then says whether it plays). */
         private const val REPORT_AWAKE_MS = 3_000L
         /** An idle page wakes this often (under the five minutes after which Chromium holds a hidden page to a timer a minute)... */
         private const val BREATH_EVERY_MS = 4 * 60_000L
         /** How often to check that media is actually playing while useful. */
-        private const val PLAYBACK_WATCH_MS = 8_000L
+        private const val PLAYBACK_WATCH_MS = 4_000L
         /** True when the page has at least one media element that is playing with data. */
         private const val PLAYBACK_ALIVE = "(() => { try { const m = window.__mspMedia; if (!m || !m.size) return false; for (const e of m) { if (!e.paused && !e.ended && e.readyState > 2 && e.volume > 0) return true; } return false; } catch (e) { return false; } })()"
         /** Soft resume for stalled media elements without a full page reload. */
