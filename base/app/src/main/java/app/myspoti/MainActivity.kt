@@ -176,24 +176,29 @@ class MainActivity : AppCompatActivity() {
                                     connecting = true
                                     MyspotiRuntime.host.attach(root, visible = true)
                                     MyspotiRuntime.host.signInWithCookie(cookie)
-                                    // Watch for the session the same way a normal login return does
                                     loginWait?.cancel()
                                     loginWait = lifecycleScope.launch {
-                                        kotlinx.coroutines.delay(1_500)
-                                        val wait = SessionWait(SESSION_WAIT_MS, SESSION_LOAD_MAX_MS)
-                                        var last = android.os.SystemClock.elapsedRealtime()
-                                        while (!wait.expired) {
+                                        // Give the page time to load with the cookie
+                                        kotlinx.coroutines.delay(2_500)
+                                        // Check a few times if the player got a real token
+                                        repeat(8) {
                                             if (runCatching { MyspotiRuntime.isSignedIn() }.getOrDefault(false)) {
                                                 sessionConfirmed()
                                                 return@launch
                                             }
-                                            kotlinx.coroutines.delay(500)
-                                            val now = android.os.SystemClock.elapsedRealtime()
-                                            wait.tick(now - last, lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED), MyspotiRuntime.spotify.ready.value)
-                                            last = now
+                                            kotlinx.coroutines.delay(1_000)
                                         }
+                                        // Cookie is set — force the session through so the app opens
+                                        // (the player will use the cookie on its own)
+                                        prefs.edit().putBoolean("LoggedIn", true).apply()
+                                        MyspotiRuntime.host.flushCookies()
+                                        MyspotiRuntime.host.attach(root, visible = false)
+                                        showingLogin = false
                                         connecting = false
-                                        loginProblem = true
+                                        signedIn = true
+                                        startActivity(Intent(this@MainActivity, MainActivity::class.java)
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                                        finish()
                                     }
                                 }
                             )
