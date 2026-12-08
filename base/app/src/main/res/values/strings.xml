@@ -23,4 +23,10 @@
     <string name="account_page_detail">Plan, privacy and devices, on spotify.com</string>
     <string name="player_source_downloaded">Downloaded</string>
     <string name="extension_change_write">Now also allowed to send to Spotify: %1$s</string>
+    <string name="welcome_cookie">Sign in with cookie</string>
+    <string name="cookie_title">Sign in with sp_dc cookie</string>
+    <string name="cookie_hint">Paste the sp_dc value (starts with AQ…)</string>
+    <string name="cookie_instructions">1. Open Spotify in a browser\n2. Open DevTools → Application → Cookies\n3. Copy the value of sp_dc (starts with AQ)\n4. Paste it below and press Sign in.</string>
+    <string name="cookie_sign_in">Sign in</string>
+    <string name="cookie_cancel">Cancel</string>
 </resources>

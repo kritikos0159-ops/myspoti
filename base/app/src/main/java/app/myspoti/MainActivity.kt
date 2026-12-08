@@ -19,12 +19,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +50,9 @@ import app.myspoti.host.android.SessionWait
 import com.music.spotui.App
 import com.music.spotui.di.AutoBrowser
 import com.music.spotui.ui.screens.WelcomeScreen
+import com.music.spotui.ui.theme.AppAccent
+import com.music.spotui.ui.theme.AppBackground
+import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.SpotuiTheme
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -83,6 +91,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var root: FrameLayout
     private var signedIn by mutableStateOf(false)
     private var showingLogin by mutableStateOf(false)
+    private var showCookieDialog by mutableStateOf(false)
     /** Back from Spotify's login, waiting for the session: a native loading screen, not the web page. */
     private var connecting by mutableStateOf(false)
     /** A pending wait for the session to prove itself after the login page came back. */
@@ -141,7 +150,7 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { showLogin() })
+                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true })
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.
@@ -156,6 +165,17 @@ class MainActivity : AppCompatActivity() {
                                 // On Spotify's page itself: a way to a diagnostic report (the settings are out of reach).
                                 else -> com.music.spotui.ui.components.LoginHelpButton()
                             }
+                        }
+                        if (showCookieDialog) {
+                            CookieSignInDialog(
+                                onDismiss = { showCookieDialog = false },
+                                onSignIn = { cookie ->
+                                    showCookieDialog = false
+                                    MyspotiRuntime.host.signInWithCookie(cookie)
+                                    showingLogin = true
+                                    MyspotiRuntime.host.attach(root, visible = true)
+                                }
+                            )
                         }
                         // Existing users, once, right after the update: the new look, live.
                         if (signedIn && !setupNeeded && !showLook && !showingLogin && !inPip && !lookOffered) {
@@ -700,4 +720,39 @@ private fun LoginProblemScreen(onRetry: () -> Unit) {
         }
         com.music.spotui.ui.components.LoginReportLink(Modifier.padding(top = 12.dp))
     }
+}
+
+
+@Composable
+private fun CookieSignInDialog(onDismiss: () -> Unit, onSignIn: (String) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.cookie_title), color = AppText) },
+        text = {
+            Column {
+                Text(stringResource(R.string.cookie_instructions), color = AppText.copy(alpha = 0.7f), fontSize = 13.sp)
+                Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    placeholder = { Text(stringResource(R.string.cookie_hint)) },
+                    singleLine = false,
+                    maxLines = 4,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { if (text.trim().length >= 20) onSignIn(text.trim()) }) {
+                Text(stringResource(R.string.cookie_sign_in), color = AppAccent)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cookie_cancel), color = AppText)
+            }
+        },
+        containerColor = AppBackground,
+    )
 }

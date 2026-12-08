@@ -734,6 +734,28 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         view.loadUrl(currentLoginUrl())
     }
 
+    /**
+     * Signs in by pasting the sp_dc cookie (from a browser DevTools / extension).
+     * Sets the cookie on .spotify.com and loads the player.
+     */
+    fun signInWithCookie(spDc: String) = main.post {
+        val value = spDc.trim()
+        if (value.length < 20) {
+            AppLog.d("spotify login: the pasted cookie is too short to be one")
+            return@post
+        }
+        AppLog.d("spotify login: sp_dc pasted by hand (${value.length} chars)")
+        main.removeCallbacks(retryPlayerPage)
+        main.removeCallbacks(loadTimeout)
+        // Clear any half-finished login first
+        cookies().removeAllCookies {
+            cookies().setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
+            cookies().flush()
+            beginLoginLoad()
+            view.loadUrl("https://open.spotify.com/")
+        }
+    }
+
     /** Signs out of Spotify in this WebView, then shows the login page. */
     fun logout() = main.post {
         roots.edit().remove(SIGNED_IN_KEY).apply()

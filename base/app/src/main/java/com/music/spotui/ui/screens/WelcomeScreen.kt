@@ -73,7 +73,7 @@ import kotlin.math.sin
  * the button rise into place one after the other, over a soft green light that drifts.
  */
 @Composable
-fun WelcomeScreen(onLogin: () -> Unit) {
+fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null) {
     // One entrance per part, a beat apart: logo, name, features, button.
     val parts = remember { List(4) { Animatable(0f) } }
     LaunchedEffect(Unit) {
@@ -136,6 +136,14 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                 ) {
                     Text(stringResource(R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
                         fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                }
+                if (onCookieLogin != null) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        stringResource(R.string.welcome_cookie),
+                        color = AppAccent, fontFamily = AppSans, fontSize = 15.sp, fontWeight = FontWeight.Medium,
+                        modifier = Modifier.pressable(0.96f, onClick = onCookieLogin).padding(vertical = 8.dp),
+                    )
                 }
                 Text(
                     stringResource(R.string.welcome_privacy),
