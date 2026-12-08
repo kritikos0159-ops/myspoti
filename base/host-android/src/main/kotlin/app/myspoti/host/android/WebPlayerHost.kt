@@ -754,13 +754,16 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         _loginRequired.value = false
         cookies().removeAllCookies {
             val cm = cookies()
-            // Set on both the open and accounts domains so the session sticks
-            cm.setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000")
-            cm.setCookie("https://accounts.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000")
+            // Set the cookie the way a browser would: domain, path, secure, long-lived
+            val cookie = "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000; SameSite=None"
+            cm.setCookie("https://open.spotify.com/", cookie)
+            cm.setCookie("https://accounts.spotify.com/", cookie)
+            cm.setCookie("https://www.spotify.com/", cookie)
             cm.flush()
             loadAsked = true
             pageStarts = 0
             drmAsked = false
+            // Load the player; the page should pick up the cookie and get a real token
             view.loadUrl(playerRoot())
         }
     }
