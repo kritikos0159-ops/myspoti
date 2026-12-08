@@ -172,33 +172,13 @@ class MainActivity : AppCompatActivity() {
                                 onDismiss = { showCookieDialog = false },
                                 onSignIn = { cookie ->
                                     showCookieDialog = false
-                                    showingLogin = true
-                                    connecting = true
-                                    MyspotiRuntime.host.attach(root, visible = true)
+                                    // Completely outside the login flow: set cookie, mark logged in, restart
                                     MyspotiRuntime.host.signInWithCookie(cookie)
-                                    loginWait?.cancel()
-                                    loginWait = lifecycleScope.launch {
-                                        // Wait for the page to load and the player to get a real token
-                                        kotlinx.coroutines.delay(3_000)
-                                        repeat(12) {
-                                            val signed = runCatching { MyspotiRuntime.isSignedIn() }.getOrDefault(false)
-                                            if (signed) {
-                                                sessionConfirmed()
-                                                return@launch
-                                            }
-                                            // Also check the hint (token already fetched)
-                                            val hint = runCatching { MyspotiRuntime.spotify.signedInHint() }.getOrNull()
-                                            if (hint == true) {
-                                                sessionConfirmed()
-                                                return@launch
-                                            }
-                                            kotlinx.coroutines.delay(1_000)
-                                        }
-                                        // Still anonymous — the cookie didn't take. Show the problem.
-                                        connecting = false
-                                        loginProblem = true
-                                        Logbook.log("cookie sign-in: no real token after wait")
-                                    }
+                                    prefs.edit().putBoolean("LoggedIn", true).apply()
+                                    MyspotiRuntime.host.flushCookies()
+                                    startActivity(Intent(this@MainActivity, MainActivity::class.java)
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                                    finish()
                                 }
                             )
                         }
