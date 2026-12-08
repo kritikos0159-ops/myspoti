@@ -560,7 +560,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         if (then != null) { then(); return@post }
         // The new view's first navigation can be lost while the browser side still settles after
         // the kill (seen: no page start for 4 s): the watchdog looks again after 1.5 s, not 4 s.
-        if (wasLogin) { loadAsked = wasLoaded; beginLoginLoad(); view.loadUrl(LOGIN_URL) }
+        if (wasLogin) { loadAsked = wasLoaded; beginLoginLoad(); view.loadUrl(currentLoginUrl()) }
         else if (wasLoaded) load(firstWatchMs = REBUILD_WATCH_MS) else view.loadUrl("about:blank")
     }
 
@@ -731,7 +731,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         main.removeCallbacks(retryPlayerPage)
         main.removeCallbacks(loadTimeout)
         beginLoginLoad()
-        view.loadUrl(LOGIN_URL)
+        view.loadUrl(currentLoginUrl())
     }
 
     /** Signs out of Spotify in this WebView, then shows the login page. */
@@ -740,7 +740,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         // The profile stays, with no account in it: the next sign-in on it is read as whoever it is.
         accounts.update { it.signedOut(profile) }
         beginLoginLoad()
-        cleanSlate { view.loadUrl(LOGIN_URL) }
+        cleanSlate { view.loadUrl(currentLoginUrl()) }
     }
 
     /**
@@ -748,7 +748,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
      * a sign-in behind (the cookies and storage of a flow that never finished), and Spotify's page
      * answers "Oops! Something went wrong" to a flow it cannot match with its own state.
      */
-    fun retryLogin() = main.post { beginLoginLoad(); cleanSlate { view.loadUrl(LOGIN_URL) } }
+    fun retryLogin() = main.post { beginLoginLoad(); cleanSlate { view.loadUrl(currentLoginUrl()) } }
 
     /**
      * Before a report sent from the sign-in: what the page shows right now (its path, title, the
@@ -826,7 +826,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         if (!multiProfile) return
         var name = ""
         accounts.update { list -> list.adding(System.currentTimeMillis()).also { name = it.second }.first }
-        moveTo(name) { loadAsked = true; beginLoginLoad(); view.loadUrl(LOGIN_URL) }
+        moveTo(name) { loadAsked = true; beginLoginLoad(); view.loadUrl(currentLoginUrl()) }
     }
 
     /**
@@ -881,16 +881,26 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
     private var loginReloaded = false
 
     /** The sign-in page was asked for: kept out of sight, with its clocks running, until it has content. */
+    private fun currentLoginUrl(): String = LOGIN_FALLBACKS.getOrElse(loginFallbackIndex) { LOGIN_URL }
+
+    private fun advanceLoginFallback(): Boolean {
+        if (loginFallbackIndex + 1 >= LOGIN_FALLBACKS.size) return false
+        loginFallbackIndex++
+        AppLog.d("sign-in: trying fallback #${loginFallbackIndex + 1}: ${currentLoginUrl()}")
+        return true
+    }
+
     private fun beginLoginLoad() {
         configureLoginBrowser()
         loginProbes = 0
         loginReloaded = false
+        loginFallbackIndex = 0
         main.removeCallbacks(loginProbe)
         main.removeCallbacks(loginTimeout)
         _loginLoad.value = LoginLoad.LOADING
         view.alpha = 0f
         main.postDelayed(loginTimeout, LoginLoad.TIMEOUT_MS)
-        AppLog.d("sign-in page: opening")
+        AppLog.d("sign-in page: opening (${currentLoginUrl()})")
     }
 
     private fun setLoginLoad(state: LoginLoad) {
@@ -907,6 +917,18 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         AppLog.d("sign-in page failed ($what)")
         if (what.startsWith("no content")) LoginErrorDetails.record("timeout")
         else if (what.startsWith("blank")) LoginErrorDetails.record("blank")
+        // Try the next fallback URL before giving up
+        if (advanceLoginFallback()) {
+            loginProbes = 0
+            loginReloaded = false
+            main.removeCallbacks(loginProbe)
+            main.removeCallbacks(loginTimeout)
+            _loginLoad.value = LoginLoad.LOADING
+            view.alpha = 0f
+            main.postDelayed(loginTimeout, LoginLoad.TIMEOUT_MS)
+            view.loadUrl(currentLoginUrl())
+            return
+        }
         runCatching { view.stopLoading() }
         view.alpha = 0f
         setLoginLoad(LoginLoad.FAILED)
@@ -934,7 +956,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
                     AppLog.d("sign-in page: finished but blank, loading it again")
                     loginReloaded = true
                     loginProbes = 0
-                    view.loadUrl(LOGIN_URL)
+                    view.loadUrl(currentLoginUrl())
                 }
                 LoginLoad.Blank.FAIL -> loginFailed("blank after a second load")
             }
@@ -1167,6 +1189,14 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         private const val PURGE_RETRY_MS = 10_000L
         private const val LOAD_RETRIES = 4
         const val LOGIN_URL = "https://accounts.spotify.com/en/login?continue=https%3A%2F%2Fopen.spotify.com%2Fcollection%2Fplaylists&allow_password=1"
+        /** Fallback login entry points if the primary is blocked or blank. */
+        private val LOGIN_FALLBACKS = listOf(
+            LOGIN_URL,
+            "https://open.spotify.com/",
+            "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F&allow_password=1",
+            "https://open.spotify.com/collection/playlists"
+        )
+        private var loginFallbackIndex = 0
 
         /**
          * What the sign-in page shows, for [noteLoginPage]: path, title, first heading, the text of its
