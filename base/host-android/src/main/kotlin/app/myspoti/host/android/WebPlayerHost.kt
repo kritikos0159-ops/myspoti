@@ -739,43 +739,31 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
      * Sets the cookie on .spotify.com and loads the player.
      */
     fun signInWithCookie(spDc: String) = main.post {
-        val value = spDc.trim()
+        var value = spDc.trim()
+        // Strip "sp_dc=" prefix if the user pasted the whole cookie line
+        if (value.startsWith("sp_dc=", ignoreCase = true)) {
+            value = value.substringAfter("=").substringBefore(";").trim()
+        }
         if (value.length < 20) {
-            AppLog.d("spotify login: the pasted cookie is too short to be one")
+            AppLog.d("spotify login: the pasted cookie is too short to be one (${value.length} chars)")
             return@post
         }
-        AppLog.d("spotify login: sp_dc pasted by hand (${value.length} chars)")
+        AppLog.d("spotify login: sp_dc pasted by hand (${value.length} chars), loading the player")
         main.removeCallbacks(retryPlayerPage)
         main.removeCallbacks(loadTimeout)
         main.removeCallbacks(loginProbe)
         main.removeCallbacks(loginTimeout)
-        _loginLoad.value = LoginLoad.NONE
-        _loginRequired.value = false
-        cookies().removeAllCookies {
-            val cm = cookies()
-            // Set without HttpOnly so the page JS can also see it
-            val cookie = "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; Max-Age=31536000; SameSite=None"
-            cm.setCookie("https://open.spotify.com/", cookie)
-            cm.setCookie("https://accounts.spotify.com/", cookie)
-            cm.flush()
-            loadAsked = true
-            pageStarts = 0
-            drmAsked = false
-            view.loadUrl(playerRoot())
-            // After the page starts, also inject the cookie via JS and force a token refresh
-            main.postDelayed({
-                val js = """
-                    (function(){
-                        document.cookie = "sp_dc=$value; domain=.spotify.com; path=/; secure; samesite=none; max-age=31536000";
-                        if (window.location.host.indexOf('spotify.com') >= 0) {
-                            // Force the page to re-check auth
-                            if (window.location.reload) setTimeout(function(){ window.location.reload(); }, 500);
-                        }
-                    })();
-                """.trimIndent()
-                view.evaluateJavascript(js, null)
-            }, 2_000)
+        val cm = cookies()
+        cm.setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
+        cm.setCookie("https://accounts.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
+        cm.flush()
+        // Destroy the current WebView so the next one is built with the cookie already set
+        runCatching {
+            val parent = view.parent as? android.view.ViewGroup
+            parent?.removeView(view)
+            view.destroy()
         }
+        // The activity restart will create a fresh WebView that picks up the cookie
     }
 
     /** Signs out of Spotify in this WebView, then shows the login page. */
