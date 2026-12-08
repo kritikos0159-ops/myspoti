@@ -749,22 +749,32 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         main.removeCallbacks(loadTimeout)
         main.removeCallbacks(loginProbe)
         main.removeCallbacks(loginTimeout)
-        // Not a WebView login flow — clear that state
         _loginLoad.value = LoginLoad.NONE
         _loginRequired.value = false
         cookies().removeAllCookies {
             val cm = cookies()
-            // Set the cookie the way a browser would: domain, path, secure, long-lived
-            val cookie = "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000; SameSite=None"
+            // Set without HttpOnly so the page JS can also see it
+            val cookie = "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; Max-Age=31536000; SameSite=None"
             cm.setCookie("https://open.spotify.com/", cookie)
             cm.setCookie("https://accounts.spotify.com/", cookie)
-            cm.setCookie("https://www.spotify.com/", cookie)
             cm.flush()
             loadAsked = true
             pageStarts = 0
             drmAsked = false
-            // Load the player; the page should pick up the cookie and get a real token
             view.loadUrl(playerRoot())
+            // After the page starts, also inject the cookie via JS and force a token refresh
+            main.postDelayed({
+                val js = """
+                    (function(){
+                        document.cookie = "sp_dc=$value; domain=.spotify.com; path=/; secure; samesite=none; max-age=31536000";
+                        if (window.location.host.indexOf('spotify.com') >= 0) {
+                            // Force the page to re-check auth
+                            if (window.location.reload) setTimeout(function(){ window.location.reload(); }, 500);
+                        }
+                    })();
+                """.trimIndent()
+                view.evaluateJavascript(js, null)
+            }, 2_000)
         }
     }
 
