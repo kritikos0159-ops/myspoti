@@ -747,12 +747,21 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         AppLog.d("spotify login: sp_dc pasted by hand (${value.length} chars)")
         main.removeCallbacks(retryPlayerPage)
         main.removeCallbacks(loadTimeout)
-        // Clear any half-finished login first
+        main.removeCallbacks(loginProbe)
+        main.removeCallbacks(loginTimeout)
+        // Not a WebView login flow — clear that state
+        _loginLoad.value = LoginLoad.NONE
+        _loginRequired.value = false
         cookies().removeAllCookies {
-            cookies().setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
-            cookies().flush()
-            beginLoginLoad()
-            view.loadUrl("https://open.spotify.com/")
+            val cm = cookies()
+            // Set on both the open and accounts domains so the session sticks
+            cm.setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000")
+            cm.setCookie("https://accounts.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly; Max-Age=31536000")
+            cm.flush()
+            loadAsked = true
+            pageStarts = 0
+            drmAsked = false
+            view.loadUrl(playerRoot())
         }
     }
 
