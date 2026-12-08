@@ -259,13 +259,18 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
             databaseEnabled = true
             mediaPlaybackRequiresUserGesture = false
             userAgentString = fingerprint.userAgent
-            cacheMode = WebSettings.LOAD_DEFAULT
+            cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
             loadWithOverviewMode = true
             useWideViewPort = true
             // Hardening: reduce obvious WebView signals
             builtInZoomControls = false
             displayZoomControls = false
             setSupportMultipleWindows(false)
+        }
+        // Faster page paint: hardware layer + pre-raster offscreen tiles
+        setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
+        if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.OFF_SCREEN_PRERASTER)) {
+            androidx.webkit.WebSettingsCompat.setOffscreenPreRaster(settings, true)
         }
         // The WebView stamps every request the page makes with "X-Requested-With: <our package>".
         // No browser does that, and it is measured on the wire ([tools/cdp.py] --trace --headers):
@@ -1156,7 +1161,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
 
         /** ...for this long: the timers due run, and the hidden page's five minutes start again. */
         private const val BREATH_MS = 3_000L
-        private const val LOAD_WATCH_MS = 4_000L
+        private const val LOAD_WATCH_MS = 2_500L
         private const val REBUILD_WATCH_MS = 1_500L
         /** A removed profile still held by the WebView just replaced: deleted again after this. */
         private const val PURGE_RETRY_MS = 10_000L

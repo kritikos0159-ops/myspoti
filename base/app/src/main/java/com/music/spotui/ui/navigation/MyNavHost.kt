@@ -301,10 +301,10 @@ private fun NavBackStackEntry.isSheet() = destination.route in sheetRoutes
 // Material 3 emphasized curves: quick start, long soft landing (and the reverse to leave).
 internal val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 internal val Accelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-private const val PAGE_MS = 300
-private const val TAB_MS = 150
-internal const val SHEET_IN_MS = 340
-internal const val SHEET_OUT_MS = 240
+private const val PAGE_MS = 160
+private const val TAB_MS = 80
+internal const val SHEET_IN_MS = 200
+internal const val SHEET_OUT_MS = 150
 
 // Pages: Material's shared axis with a fade-through. The page leaving fades out over the first
 // 90 ms while it moves a step aside; the page coming in moves the same short step and fades in
