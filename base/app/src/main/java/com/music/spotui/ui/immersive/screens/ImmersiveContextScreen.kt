@@ -411,8 +411,9 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
             playerVm.updateShuffleState(false)
         } else {
             SmartShuffle.on.value = p.uri
+            playerVm.updateShuffleState(true)
             Toast.makeText(context, context.getString(R.string.immersive_detail_smart_shuffle_on), Toast.LENGTH_SHORT).show()
-            if (isThisContext) vm.playSmart(p, p.tracks.firstOrNull { it.id == currentSongId })
+            vm.playSmart(p, p.tracks.firstOrNull { it.id == currentSongId })
         }
     }
     // What the Shuffle pill does: start the list shuffled from a random song, and every tap again
@@ -421,11 +422,15 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
     // shuffle off is the player's shuffle button; smart shuffle has its own button under the pill.
     fun onShuffle() {
         if (p.tracks.isEmpty()) return
-        // Turn off smart if it was on, so regular shuffle can take over
-        if (smart) SmartShuffle.on.value = null
+        // Turn on both: smart + regular shuffle together
+        if (SmartShuffle.canPlay(p.uri)) SmartShuffle.on.value = p.uri
         playerVm.updateShuffleState(true)
-        val others = if (isThisContext) p.tracks.filter { it.id != currentSongId } else p.tracks
-        vm.play(p, others.ifEmpty { p.tracks }.random(), sort)
+        if (SmartShuffle.canPlay(p.uri)) {
+            vm.playSmart(p, null)
+        } else {
+            val others = if (isThisContext) p.tracks.filter { it.id != currentSongId } else p.tracks
+            vm.play(p, others.ifEmpty { p.tracks }.random(), sort)
+        }
     }
 
     val listState = rememberLazyListState()
