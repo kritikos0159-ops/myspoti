@@ -44,7 +44,7 @@ import com.music.spotui.ui.immersive.motion.ImmersiveMotion
 import com.music.spotui.ui.look.rememberReduceMotion
 
 /** The height of the page action buttons (Play / Shuffle), and what their skeleton reserves. */
-val ImmersiveActionButtonHeight = 50.dp
+val ImmersiveActionButtonHeight = 56.dp
 
 /**
  * A button of the Immersive look: an optional [icon] and a [text] on a [Immersive.Raised] fill in
@@ -96,7 +96,7 @@ fun ImmersiveCircleButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     tint: Color = Immersive.Accent,
-    size: androidx.compose.ui.unit.Dp = 44.dp,
+    size: androidx.compose.ui.unit.Dp = 52.dp,
 ) {
     // A toggle (save, follow, download) changes glyph and colour in a short spring and fade
     // instead of in one frame; nothing runs on first display.
