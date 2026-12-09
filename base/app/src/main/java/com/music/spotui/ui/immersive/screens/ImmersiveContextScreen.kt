@@ -421,7 +421,8 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
     // shuffle off is the player's shuffle button; smart shuffle has its own button under the pill.
     fun onShuffle() {
         if (p.tracks.isEmpty()) return
-        if (smart) return vm.playSmart(p, null)
+        // Turn off smart if it was on, so regular shuffle can take over
+        if (smart) SmartShuffle.on.value = null
         playerVm.updateShuffleState(true)
         val others = if (isThisContext) p.tracks.filter { it.id != currentSongId } else p.tracks
         vm.play(p, others.ifEmpty { p.tracks }.random(), sort)
@@ -802,7 +803,7 @@ private fun ContextHeader(
                 )
                 ImmersiveButton(
                     text = stringResource(R.string.immersive_shell_shuffle),
-                    icon = if (shuffled && smart) Icons.Rounded.AutoAwesome else Icons.Rounded.Shuffle,
+                    icon = Icons.Rounded.Shuffle,
                     onClick = onShuffle,
                     // Lit while this list plays shuffled (or smart-shuffled): a tap then plays another random song.
                     filled = shuffled,
