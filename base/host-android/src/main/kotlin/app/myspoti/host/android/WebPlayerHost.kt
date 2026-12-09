@@ -738,9 +738,8 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
      * Signs in by pasting the sp_dc cookie (from a browser DevTools / extension).
      * Sets the cookie on .spotify.com and loads the player.
      */
-    fun signInWithCookie(spDc: String) = main.post {
+    fun signInWithCookie(spDc: String, onDone: (() -> Unit)? = null) = main.post {
         var value = spDc.trim()
-        // Strip "sp_dc=" prefix if the user pasted the whole cookie line
         if (value.startsWith("sp_dc=", ignoreCase = true)) {
             value = value.substringAfter("=").substringBefore(";").trim()
         }
@@ -753,17 +752,18 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         main.removeCallbacks(loadTimeout)
         main.removeCallbacks(loginProbe)
         main.removeCallbacks(loginTimeout)
+        _loginLoad.value = LoginLoad.NONE
+        _loginRequired.value = false
         val cm = cookies()
         cm.setCookie("https://open.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
         cm.setCookie("https://accounts.spotify.com", "sp_dc=$value; Domain=.spotify.com; Path=/; Secure; HttpOnly")
         cm.flush()
-        // Destroy the current WebView so the next one is built with the cookie already set
-        runCatching {
-            val parent = view.parent as? android.view.ViewGroup
-            parent?.removeView(view)
-            view.destroy()
-        }
-        // The activity restart will create a fresh WebView that picks up the cookie
+        loadAsked = true
+        pageStarts = 0
+        drmAsked = false
+        view.loadUrl(playerRoot())
+        // Give the page a moment to start, then signal done
+        main.postDelayed({ onDone?.invoke() }, 1_500)
     }
 
     /** Signs out of Spotify in this WebView, then shows the login page. */

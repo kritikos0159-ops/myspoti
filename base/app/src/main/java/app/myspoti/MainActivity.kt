@@ -172,12 +172,14 @@ class MainActivity : AppCompatActivity() {
                                 onDismiss = { showCookieDialog = false },
                                 onSignIn = { cookie ->
                                     showCookieDialog = false
-                                    // Set cookie, destroy WebView, mark logged in, restart (like Melzo)
-                                    MyspotiRuntime.host.signInWithCookie(cookie)
-                                    prefs.edit().putBoolean("LoggedIn", true).apply()
-                                    startActivity(Intent(this@MainActivity, MainActivity::class.java)
-                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-                                    finish()
+                                    connecting = true
+                                    MyspotiRuntime.host.signInWithCookie(cookie) {
+                                        prefs.edit().putBoolean("LoggedIn", true).apply()
+                                        MyspotiRuntime.host.flushCookies()
+                                        startActivity(Intent(this@MainActivity, MainActivity::class.java)
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                                        finish()
+                                    }
                                 }
                             )
                         }
