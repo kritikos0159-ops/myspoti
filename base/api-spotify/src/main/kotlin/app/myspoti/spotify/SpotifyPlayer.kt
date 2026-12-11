@@ -2623,7 +2623,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
         /** A next song still buffering after this is brought up anyway (see [riseWhenSongPlays]). */
         const val SWITCH_BUFFER_MAX_MS = 8_000L
         /** The next song plays, and the page has not brought it up itself after this: brought up from here. */
-        const val SWITCH_GRACE_MS = 400L
+        const val SWITCH_GRACE_MS = 200L
         const val FADE_STEP_MS = 12L
         /** A skip the page reports no next song for in that long was lost: the song before is heard again. */
         const val FADE_BACK_MAX_MS = 2_500L
@@ -2693,7 +2693,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
          * An ad that plays (silent, muted) is got past after that long. Not sooner: an ad at the
          * start of a new play, its audio refused, moves on by itself within about a second.
          */
-        const val AD_PLAYING_SKIP_MS = 1_500L
+        const val AD_PLAYING_SKIP_MS = 800L
         const val STUCK_MS = 4_000L
         /** A song over with nothing after it: where an ad was left out. Next song quickly. */
         const val END_STUCK_MS = 1_000L

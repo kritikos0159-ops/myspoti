@@ -156,7 +156,8 @@ private fun onHomeItemClick(navController: NavController, item: HomeItem) {
             else navController.navigate(com.music.spotui.ui.navigation.showRoute(item.id, item.name))
         // Load the real playlist content by its Spotify id (daily mixes, etc).
         is HomeItem.Playlist ->
-            if (item.id == Api.HomeCache.LIKED_SONGS_ID) navController.navigate(Routes.Liked.route)
+            if (item.id == "newreleases") navController.navigate(Routes.NewReleases.route)
+            else if (item.id == Api.HomeCache.LIKED_SONGS_ID) navController.navigate(Routes.Liked.route)
             else if (item.id.isNotBlank()) navController.navigate(playlistRoute(item.id, item.name))
             else navController.navigate(albumRoute(item.name))
     }
@@ -184,7 +185,12 @@ fun HomeFeedContent(navController: NavController, feed: HomeFeedModel, facet: St
     val carouselKeys = remember(carousels) { uniqueKeys(carousels.map { it.title }) }
     // Liked Songs leads the shortcuts when Spotify's grid does not carry it.
     val likedName = stringResource(R.string.collection_liked_songs_title)
-    val shortcuts = remember(gridSection, likedName) { gridSection?.items?.withLikedFirst(likedName) }
+    val shortcuts = remember(gridSection, likedName) { 
+        val base = gridSection?.items?.withLikedFirst(likedName) ?: emptyList()
+        // Add New Releases shortcut at the start
+        val newReleases = HomeItem.Playlist(name = "New Releases", id = "newreleases", subtitle = "")
+        listOf(newReleases) + base
+    }
     // The shortcuts at the top load in the background, ready before a tap.
     androidx.compose.runtime.LaunchedEffect(shortcuts?.map { it.name }) {
         val top = shortcuts.orEmpty().mapNotNull { item ->
