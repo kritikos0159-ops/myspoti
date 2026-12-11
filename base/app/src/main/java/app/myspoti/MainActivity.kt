@@ -151,7 +151,7 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() })
+                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() }, onLocal = { openLocalFiles() })
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.
@@ -421,6 +421,15 @@ class MainActivity : AppCompatActivity() {
         signedIn = true
         MyspotiRuntime.host.attach(root, visible = true)
         MyspotiRuntime.host.loadYouTube()
+    }
+
+    private fun openLocalFiles() {
+        prefs.edit().putBoolean("LoggedIn", true).apply()
+        signedIn = true
+        // Navigate to local files / downloads screen
+        startActivity(Intent(this, MainActivity::class.java).putExtra("open_local", true)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        finish()
     }
 
     private fun hideLogin() {

@@ -73,7 +73,7 @@ import kotlin.math.sin
  * the button rise into place one after the other, over a soft green light that drifts.
  */
 @Composable
-fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null, onYouTube: (() -> Unit)? = null) {
+fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null, onYouTube: (() -> Unit)? = null, onLocal: (() -> Unit)? = null) {
     // One entrance per part, a beat apart: logo, name, features, button.
     val parts = remember { List(4) { Animatable(0f) } }
     LaunchedEffect(Unit) {
@@ -151,6 +151,14 @@ fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null, onYo
                         "YouTube Music",
                         color = AppAccent, fontFamily = AppSans, fontSize = 15.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.pressable(0.96f, onClick = onYouTube).padding(vertical = 8.dp),
+                    )
+                }
+                if (onLocal != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Local Files",
+                        color = AppAccent.copy(alpha = 0.8f), fontFamily = AppSans, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+                        modifier = Modifier.pressable(0.96f, onClick = onLocal).padding(vertical = 6.dp),
                     )
                 }
                 Text(
