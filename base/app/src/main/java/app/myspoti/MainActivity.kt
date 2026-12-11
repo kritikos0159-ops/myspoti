@@ -151,7 +151,7 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true })
+                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() })
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.
@@ -414,6 +414,13 @@ class MainActivity : AppCompatActivity() {
         showingLogin = true
         MyspotiRuntime.host.attach(root, visible = true)
         MyspotiRuntime.host.openLogin()
+    }
+
+    private fun openYouTubeMusic() {
+        prefs.edit().putBoolean("LoggedIn", true).apply()
+        signedIn = true
+        MyspotiRuntime.host.attach(root, visible = true)
+        MyspotiRuntime.host.loadYouTube()
     }
 
     private fun hideLogin() {

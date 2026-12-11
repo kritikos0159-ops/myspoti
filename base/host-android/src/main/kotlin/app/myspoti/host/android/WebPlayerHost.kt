@@ -767,6 +767,15 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
     }
 
     /** Signs out of Spotify in this WebView, then shows the login page. */
+    fun loadYouTube() = main.post {
+        _loginLoad.value = LoginLoad.NONE
+        _loginRequired.value = false
+        loadAsked = true
+        pageStarts = 0
+        view.loadUrl("https://music.youtube.com/")
+    }
+
+
     fun logout() = main.post {
         roots.edit().remove(SIGNED_IN_KEY).apply()
         // The profile stays, with no account in it: the next sign-in on it is read as whoever it is.
