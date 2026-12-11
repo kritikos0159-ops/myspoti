@@ -419,8 +419,13 @@ class MainActivity : AppCompatActivity() {
     private fun openYouTubeMusic() {
         prefs.edit().putBoolean("LoggedIn", true).apply()
         signedIn = true
-        MyspotiRuntime.host.attach(root, visible = true)
-        MyspotiRuntime.host.loadYouTube()
+        // Prefer native YouTube Music app if installed
+        val yt = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://music.youtube.com"))
+        yt.setPackage("com.google.android.apps.youtube.music")
+        try { startActivity(yt) } catch (_: Exception) {
+            MyspotiRuntime.host.attach(root, visible = true)
+            MyspotiRuntime.host.loadYouTube()
+        }
     }
 
     private fun openLocalFiles() {
