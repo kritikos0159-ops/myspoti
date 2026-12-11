@@ -1328,7 +1328,7 @@ fun PlayerFull(
             contentAlignment = Alignment.Center
         ) {
             com.music.spotui.ui.components.PlayPauseIcon(
-                modifier = Modifier.size(36.dp),
+                modifier = Modifier.size(48.dp),
                 tint = Color.Black,
                 playing = songPlayingState,
                 contentDescription = stringResource(if (songPlayingState) R.string.notif_action_pause else R.string.notif_action_play))
@@ -1336,7 +1336,7 @@ fun PlayerFull(
 
         Icon(
             modifier = Modifier
-                .size(40.dp)
+                .size(52.dp)
                 .pressable {
 
                     playerViewModel.playNextSongs(queueSongs, context)
