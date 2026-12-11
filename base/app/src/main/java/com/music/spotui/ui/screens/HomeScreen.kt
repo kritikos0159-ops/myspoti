@@ -188,7 +188,7 @@ fun HomeFeedContent(navController: NavController, feed: HomeFeedModel, facet: St
     val shortcuts = remember(gridSection, likedName) { 
         val base = gridSection?.items?.withLikedFirst(likedName) ?: emptyList()
         // Add New Releases shortcut at the start
-        val newReleases = HomeItem.Playlist(name = "New Releases", id = "newreleases", subtitle = "")
+        val newReleases = HomeItem.Playlist(name = "New Releases", imageUrl = "", subtitle = "", id = "newreleases")
         listOf(newReleases) + base
     }
     // The shortcuts at the top load in the background, ready before a tap.
