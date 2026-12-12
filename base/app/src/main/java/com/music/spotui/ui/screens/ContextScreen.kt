@@ -932,6 +932,21 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         LikeButton(liked = SongPlayer.library[p.uri] ?: contextSaved, size = 28.dp) { vm.toggleContextSaved(p) }
                         Spacer(Modifier.width(20.dp))
                     }
+                    // Mix button next to heart
+                    if (p.type == "playlist" || p.type == "album") {
+                        androidx.compose.material3.Button(
+                            onClick = { vm.playSmart(p, null) },
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                containerColor = com.music.spotui.ui.theme.AppAccent
+                            ),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                            modifier = Modifier.height(32.dp)
+                        ) {
+                            Text("Mix", color = androidx.compose.ui.graphics.Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(Modifier.width(12.dp))
+                    }
                     // Once per list, not at every redraw of the header (6000 songs, mapped each time).
                     val ids = remember(p.tracks) { p.tracks.map { it.spotifyTrackId }.filter { it.isNotBlank() }.distinct() }
                     // Songs with no matching recording count as settled: the list can still be removed.
