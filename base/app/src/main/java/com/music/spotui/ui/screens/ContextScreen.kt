@@ -932,7 +932,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         LikeButton(liked = SongPlayer.library[p.uri] ?: contextSaved, size = 28.dp) { vm.toggleContextSaved(p) }
                         Spacer(Modifier.width(20.dp))
                     }
-                    // Mix button next to heart
+                    // Mix button next to heart - with shuffle icon like official Spotify
                     if (p.type == "playlist" || p.type == "album") {
                         androidx.compose.material3.Button(
                             onClick = { vm.playSmart(p, null) },
@@ -940,9 +940,16 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                                 containerColor = com.music.spotui.ui.theme.AppAccent
                             ),
                             shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             modifier = Modifier.height(32.dp)
                         ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_player_shuffle),
+                                contentDescription = null,
+                                tint = androidx.compose.ui.graphics.Color.Black,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(4.dp))
                             Text("Mix", color = androidx.compose.ui.graphics.Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(12.dp))
