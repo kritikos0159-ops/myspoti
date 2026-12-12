@@ -1101,7 +1101,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
             ) }
         }
         // "Recommended songs", as under an own playlist in the official apps (an empty one too).
-        if (p.type == "playlist" && vm.editableContext.value && find.isBlank() && !p.isBlend) recommendedItems(vm, p, ctx, currentSongId)
+        if ((p.type == "playlist" || p.type == "album") && find.isBlank() && !p.isBlend) recommendedItems(vm, p, ctx, currentSongId)
         // Phone files added to this Spotify playlist on this phone (Spotify can't hold them).
         if (p.type == "playlist") {
             val playlistId = p.uri.substringAfterLast(":")
@@ -1248,12 +1248,18 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
                 onClick = { vm.loadRecs(p, refresh = true) },
                 label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
             )
-            // Mix button
-            androidx.compose.material3.FilterChip(
-                selected = false,
+            // Mix button - styled like official Spotify
+            androidx.compose.material3.Button(
                 onClick = { vm.playSmart(p, null) },
-                label = { Text("Mix", fontSize = 13.sp) }
-            )
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = com.music.spotui.ui.theme.AppAccent
+                ),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.height(36.dp)
+            ) {
+                Text("Mix", color = androidx.compose.ui.graphics.Color.Black, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
             // Reshuffle button
             androidx.compose.material3.FilterChip(
                 selected = false,
