@@ -601,7 +601,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                 }
             }
             // "Recommended songs", as under an own playlist in the official apps (an empty one too).
-            if (p.type == "playlist" && vm.editableContext.value && find.isBlank() && !p.isBlend) immersiveRecommended(vm, p, context, currentSongId)
+            if ((p.type == "playlist" || p.type == "album") && find.isBlank() && !p.isBlend) immersiveRecommended(vm, p, context, currentSongId)
             // An album: "More like this", albums close to its first song.
             if (p.type == "album") item(key = "similar") {
                 SimilarAlbums(navController, p.tracks.firstOrNull()?.spotifyTrackId.orEmpty(), p.uri)
