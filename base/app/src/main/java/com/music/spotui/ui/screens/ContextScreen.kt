@@ -992,6 +992,27 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                             modifier = Modifier.size(26.dp).pressable(0.9f) { moving = !moving })
                     }
                     Spacer(Modifier.weight(1f))
+                    // Mix button below action row
+                    if (p.type != "liked" && p.type != "liked-artist") {
+                        androidx.compose.material3.Button(
+                            onClick = { vm.playSmart(p, null) },
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                containerColor = com.music.spotui.ui.theme.AppAccent
+                            ),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                            modifier = Modifier.height(40.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_player_shuffle),
+                                contentDescription = null,
+                                tint = androidx.compose.ui.graphics.Color.Black,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text("Mix", color = androidx.compose.ui.graphics.Color.Black, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                     val smart = SmartShuffle.on.value == p.uri
                     // The glyph and its dot light up in a short fade instead of in one frame.
                     val shuffleLit = shuffle || smart
