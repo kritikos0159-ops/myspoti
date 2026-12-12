@@ -485,7 +485,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     onShuffle = ::onShuffle,
                     onToggleSaved = { vm.toggleContextSaved(p) },
                     onToggleSmart = ::toggleSmart,
-                    onLoadRecs = { vm.loadRecs(p, refresh = true) },
+                    onLoadRecs = { vm.addNewTracks(p) },
                     onAskRemoveDownloads = { askRemoveDownloads = true },
                     members = crew,
                     onMembers = { showMembers = true },

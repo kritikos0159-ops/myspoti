@@ -230,6 +230,20 @@ class ContextViewModel(
         }
     }
 
+    /** Add recommended tracks to the playlist. */
+    fun addNewTracks(p: ContextPageModel) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val inList = p.tracks.mapTo(HashSet()) { it.spotifyTrackId }
+            val skip = inList.map { "spotify:track:$it" }
+            val got = runCatching { MyspotiRuntime.api.playlists.recommended(p.uri, limit = 10, skip = skip) }
+                .getOrDefault(emptyList())
+            if (got.isNotEmpty()) {
+                runCatching { MyspotiRuntime.api.playlists.addTracks(p.uri, got.map { it.uri }) }
+                reload()
+            }
+        }
+    }
+
     /** [song] added to the playlist: it leaves the suggestions at once, and one more is asked for when few remain. */
     fun takeRec(p: ContextPageModel, song: SongsModel) {
         val left = recs.value.orEmpty().filter { it.spotifyTrackId != song.spotifyTrackId }
@@ -956,7 +970,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                             .size(36.dp)
                             .clip(CircleShape)
                             .background(com.music.spotui.ui.theme.AppAccent)
-                            .clickable { vm.loadRecs(p, refresh = true) }
+                            .clickable { vm.addNewTracks(p) }
                     ) {
                         Icon(
                             Icons.Default.Add,
