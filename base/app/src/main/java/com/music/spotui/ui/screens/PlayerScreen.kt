@@ -1349,29 +1349,6 @@ fun PlayerFull(
             modifier = Modifier
                 .size(28.dp)
                 .pressable {
-                    playerViewModel.reshuffle(queueSongs, context)
-                    android.widget.Toast.makeText(context, "Reshuffled", android.widget.Toast.LENGTH_SHORT).show()
-                }
-            ,
-            tint = Color.White,
-            imageVector = androidx.compose.material.icons.Icons.Default.Refresh,
-            contentDescription = "Reshuffle")
-        Icon(
-            modifier = Modifier
-                .size(28.dp)
-                .pressable {
-                    val current = com.music.spotui.automix.AutoMix.on
-                    com.music.spotui.automix.AutoMix.set(!current)
-                    android.widget.Toast.makeText(context, if (!current) "Mix ON" else "Mix OFF", android.widget.Toast.LENGTH_SHORT).show()
-                }
-            ,
-            tint = if (com.music.spotui.automix.AutoMix.on) com.music.spotui.ui.theme.AppAccent else Color.White,
-            imageVector = androidx.compose.material.icons.Icons.Default.Tune,
-            contentDescription = "Mix")
-        Icon(
-            modifier = Modifier
-                .size(28.dp)
-                .pressable {
                     SongPlayer.cycleRepeat()
 
 
