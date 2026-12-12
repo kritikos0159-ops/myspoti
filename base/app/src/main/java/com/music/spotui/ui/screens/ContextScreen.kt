@@ -230,15 +230,27 @@ class ContextViewModel(
         }
     }
 
-    /** Add recommended tracks to the playlist. */
+    /** Add new tracks from followed artists to the playlist. */
     fun addNewTracks(p: ContextPageModel) {
         viewModelScope.launch(Dispatchers.IO) {
             val inList = p.tracks.mapTo(HashSet()) { it.spotifyTrackId }
-            val skip = inList.map { "spotify:track:$it" }
-            val got = runCatching { MyspotiRuntime.api.playlists.recommended(p.uri, limit = 10, skip = skip) }
-                .getOrDefault(emptyList())
-            if (got.isNotEmpty()) {
-                runCatching { MyspotiRuntime.api.playlists.addTracks(p.uri, got.map { it.uri }) }
+            // Get new releases from followed artists
+            val newAlbums = runCatching { MyspotiRuntime.api.home.whatsNew(limit = 20) }
+                .getOrDefault(app.myspoti.api.Page(emptyList(), null))
+            val tracks = mutableListOf<String>()
+            for (album in newAlbums.items.take(5)) {
+                val albumTracks = runCatching { MyspotiRuntime.api.catalog.albumTracks(album.uri, limit = 5) }
+                    .getOrDefault(app.myspoti.api.Page(emptyList(), null))
+                for (track in albumTracks.items) {
+                    if (track.uri.substringAfterLast(':') !in inList) {
+                        tracks += track.uri
+                        if (tracks.size >= 10) break
+                    }
+                }
+                if (tracks.size >= 10) break
+            }
+            if (tracks.isNotEmpty()) {
+                runCatching { MyspotiRuntime.api.playlists.addTracks(p.uri, tracks) }
                 reload()
             }
         }
