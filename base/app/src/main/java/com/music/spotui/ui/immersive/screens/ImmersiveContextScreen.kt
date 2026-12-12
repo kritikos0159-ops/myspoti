@@ -978,6 +978,31 @@ private const val RECS_COUNT_SHOWN = 10
 private fun androidx.compose.foundation.lazy.LazyListScope.immersiveRecommended(
     vm: ContextViewModel, p: ContextPageModel, context: android.content.Context, currentSongId: Int,
 ) {
+    item(key = "recs-chips") {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(Immersive.Gutter, 16.dp, Immersive.Gutter, 8.dp).horizontalScroll(rememberScrollState())
+        ) {
+            // More new tracks chip
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.loadRecs(p, refresh = true) },
+                label = { Text("Περισσότερα νέα κομμάτια", fontSize = 13.sp) },
+            )
+            // Give me more pop chip
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.loadRecs(p, refresh = true) },
+                label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
+            )
+            // Reshuffle button
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { val shuffled = p.tracks.shuffled(); vm.play(p, shuffled.first(), TrackOrder()) },
+                label = { Text("Reshuffle", fontSize = 13.sp) }
+            )
+        }
+    }
     item(key = "recs-title") {
         LaunchedEffect(p.uri) { vm.loadRecs(p) }
         Row(
