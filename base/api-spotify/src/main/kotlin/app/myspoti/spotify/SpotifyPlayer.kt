@@ -2514,7 +2514,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
 
     companion object {
         /** How long before the end of the song before an ad its next song is played. */
-        const val AD_AHEAD_LEAD_MS = 1_000L
+        const val AD_AHEAD_LEAD_MS = 500L
         /** The song an [app.myspoti.spotify.bridge.AdBlock.AdAhead] names, awaited that long. */
         const val AD_AHEAD_WAIT_MS = 30_000L
         /** While waiting for that song's end, the end is computed again at least that often. */
@@ -2522,7 +2522,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
         /** After a skip past an ad, the song after the ad is awaited that long before the target is put back. */
         const val AD_RESTORE_WAIT_MS = 3_000L
         /** A refused ad left current that long: the page will not move on by itself. */
-        const val AD_STUCK_MS = 1_500L
+        const val AD_STUCK_MS = 800L
         /**
          * An ad mute that old is lifted. The page never reports the end of a break, so a lost
          * unmute used to leave the phone silent until the app was restarted; longer than any ad
@@ -2554,7 +2554,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
         /** Plays of the intent at most, after an ad or a reload. */
         const val INTENT_PLAYS = 3
         const val COMMAND_RETRIES = 3
-        const val COMMAND_RETRY_MS = 700L
+        const val COMMAND_RETRY_MS = 400L
         const val READY_WAIT_MS = 30_000L
         /** After a reload, the song is asked for again that many times at most. */
         const val RESTORE_ATTEMPTS = 3
@@ -2623,7 +2623,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
         /** A next song still buffering after this is brought up anyway (see [riseWhenSongPlays]). */
         const val SWITCH_BUFFER_MAX_MS = 8_000L
         /** The next song plays, and the page has not brought it up itself after this: brought up from here. */
-        const val SWITCH_GRACE_MS = 200L
+        const val SWITCH_GRACE_MS = 100L
         const val FADE_STEP_MS = 12L
         /** A skip the page reports no next song for in that long was lost: the song before is heard again. */
         const val FADE_BACK_MAX_MS = 2_500L
@@ -2693,7 +2693,7 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
          * An ad that plays (silent, muted) is got past after that long. Not sooner: an ad at the
          * start of a new play, its audio refused, moves on by itself within about a second.
          */
-        const val AD_PLAYING_SKIP_MS = 800L
+        const val AD_PLAYING_SKIP_MS = 400L
         const val STUCK_MS = 4_000L
         /** A song over with nothing after it: where an ad was left out. Next song quickly. */
         const val END_STUCK_MS = 1_000L
