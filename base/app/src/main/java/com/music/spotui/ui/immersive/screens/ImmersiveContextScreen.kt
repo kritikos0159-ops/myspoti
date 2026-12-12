@@ -500,16 +500,19 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth().padding(Immersive.Gutter, 8.dp, Immersive.Gutter, 8.dp).horizontalScroll(rememberScrollState())
                 ) {
+                    // More new tracks - adds new tracks to playlist
                     androidx.compose.material3.FilterChip(
                         selected = false,
                         onClick = { vm.addNewTracks(p) },
                         label = { Text("Περισσότερα νέα κομμάτια", fontSize = 13.sp) },
                     )
+                    // More pop - adds pop recommendations
                     androidx.compose.material3.FilterChip(
                         selected = false,
-                        onClick = { vm.loadRecs(p, refresh = true) },
+                        onClick = { vm.addNewTracks(p) },
                         label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
                     )
+                    // Mix - starts smart shuffle
                     androidx.compose.material3.FilterChip(
                         selected = false,
                         onClick = { vm.playSmart(p, null) },
