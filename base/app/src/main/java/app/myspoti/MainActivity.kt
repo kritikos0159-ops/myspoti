@@ -428,19 +428,18 @@ class MainActivity : AppCompatActivity() {
     private fun openYouTubeMusic() {
         prefs.edit().putBoolean("LoggedIn", true).apply()
         signedIn = true
-        // Open YouTube Music in WebView for sign-in
+        // Load YouTube Music page for sign-in
         MyspotiRuntime.host.attach(root, visible = true)
-        MyspotiRuntime.host.loadYouTube()
-        android.widget.Toast.makeText(this, "YouTube Music - sign in", android.widget.Toast.LENGTH_SHORT).show()
+        MyspotiRuntime.host.loadUrl("https://music.youtube.com")
+        android.widget.Toast.makeText(this, "YouTube Music - κάνε login", android.widget.Toast.LENGTH_LONG).show()
     }
 
     private fun openLocalFiles() {
         prefs.edit().putBoolean("LoggedIn", true).apply()
         signedIn = true
-        // Navigate to local files / downloads screen
-        startActivity(Intent(this, MainActivity::class.java).putExtra("open_local", true)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        finish()
+        // Open local files screen
+        com.music.spotui.ui.screens.Setup.openAfter = "local"
+        android.widget.Toast.makeText(this, "Τοπικά αρχεία", android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun hideLogin() {
