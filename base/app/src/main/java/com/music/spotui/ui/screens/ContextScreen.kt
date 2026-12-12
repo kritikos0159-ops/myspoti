@@ -236,11 +236,11 @@ class ContextViewModel(
             val inList = p.tracks.mapTo(HashSet()) { it.spotifyTrackId }
             // Get new releases from followed artists
             val newAlbums = runCatching { MyspotiRuntime.api.home.whatsNew(limit = 20) }
-                .getOrDefault(app.myspoti.api.Page(emptyList(), null))
+                .getOrDefault(app.myspoti.api.Page(emptyList(), 0, 0, null))
             val tracks = mutableListOf<String>()
             for (album in newAlbums.items.take(5)) {
                 val albumTracks = runCatching { MyspotiRuntime.api.catalog.albumTracks(album.uri, limit = 5) }
-                    .getOrDefault(app.myspoti.api.Page(emptyList(), null))
+                    .getOrDefault(app.myspoti.api.Page(emptyList(), 0, 0, null))
                 for (track in albumTracks.items) {
                     if (track.uri.substringAfterLast(':') !in inList) {
                         tracks += track.uri
