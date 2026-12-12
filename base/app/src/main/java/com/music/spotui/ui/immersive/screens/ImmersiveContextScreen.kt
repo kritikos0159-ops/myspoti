@@ -823,6 +823,13 @@ private fun ContextHeader(
                     onClick = onToggleSaved,
                     tint = if (saved) Immersive.Accent else Immersive.Text,
                 )
+                // Mix button
+                ImmersiveCircleButton(
+                    icon = Icons.Rounded.Shuffle,
+                    contentDescription = "Mix",
+                    onClick = { vm.playSmart(p, null) },
+                    tint = Immersive.Accent,
+                )
                 // The page's own songs, downloaded as a whole stay in step with the catalogue.
                 val ids = p.tracks.map { it.spotifyTrackId }.filter { it.isNotBlank() }.distinct()
                 // Songs with no matching recording count as settled: the list can still be removed.
