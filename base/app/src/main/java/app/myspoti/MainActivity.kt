@@ -111,6 +111,8 @@ class MainActivity : AppCompatActivity() {
     private var showLook by mutableStateOf(false)
     /** The "new look" popup was already shown (or the onboarding look step covered it). */
     private var lookOffered by mutableStateOf(true)
+    /** Currently choosing the music account. */
+    private var choosingAccount by mutableStateOf(false)
 
 
     private val prefs get() = getSharedPreferences("myspoti_prefs", Context.MODE_PRIVATE)
@@ -152,7 +154,13 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() }, onLocal = { openLocalFiles() })
+                            choosingAccount -> com.music.spotui.ui.screens.AccountChoiceScreen(
+                                onSpotify = { choosingAccount = false; showLogin() },
+                                onYouTube = { choosingAccount = false; openYouTubeMusic() },
+                                onNone = { choosingAccount = false; signedIn = true },
+                                onBack = { choosingAccount = false }
+                            )
+                            else -> WelcomeScreen(onLogin = { choosingAccount = true }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() }, onLocal = { openLocalFiles() })
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.
