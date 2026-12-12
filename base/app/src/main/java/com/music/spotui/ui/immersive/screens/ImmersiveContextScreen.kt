@@ -827,7 +827,7 @@ private fun ContextHeader(
                 ImmersiveCircleButton(
                     icon = Icons.Rounded.Shuffle,
                     contentDescription = "Mix",
-                    onClick = { vm.playSmart(p, null) },
+                    onClick = onToggleSmart,
                     tint = Immersive.Accent,
                 )
                 // The page's own songs, downloaded as a whole stay in step with the catalogue.
