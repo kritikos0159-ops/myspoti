@@ -832,6 +832,13 @@ private fun ContextHeader(
                     onClick = onToggleSmart,
                     tint = Immersive.Accent,
                 )
+                // New songs button
+                ImmersiveCircleButton(
+                    icon = Icons.Rounded.Add,
+                    contentDescription = "Νέα τραγούδια",
+                    onClick = { vm.loadRecs(p, refresh = true) },
+                    tint = Immersive.Accent,
+                )
                 // The page's own songs, downloaded as a whole stay in step with the catalogue.
                 val ids = p.tracks.map { it.spotifyTrackId }.filter { it.isNotBlank() }.distinct()
                 // Songs with no matching recording count as settled: the list can still be removed.
