@@ -134,7 +134,7 @@ fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null, onYo
                         .then(if (focused) Modifier.border(3.dp, Color.White, RoundedCornerShape(50)) else Modifier)
                         .background(AppAccent),
                 ) {
-                    Text(stringResource(R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
+                    Text("Ας ξεκινήσουμε", color = Color.Black, fontFamily = AppSans,
                         fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 }
                 if (onCookieLogin != null) {
@@ -145,22 +145,7 @@ fun WelcomeScreen(onLogin: () -> Unit, onCookieLogin: (() -> Unit)? = null, onYo
                         modifier = Modifier.pressable(0.96f, onClick = onCookieLogin).padding(vertical = 8.dp),
                     )
                 }
-                if (onYouTube != null) {
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "YouTube Music",
-                        color = AppAccent, fontFamily = AppSans, fontSize = 15.sp, fontWeight = FontWeight.Medium,
-                        modifier = Modifier.pressable(0.96f, onClick = onYouTube).padding(vertical = 8.dp),
-                    )
-                }
-                if (onLocal != null) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "Local Files",
-                        color = AppAccent.copy(alpha = 0.8f), fontFamily = AppSans, fontSize = 14.sp, fontWeight = FontWeight.Medium,
-                        modifier = Modifier.pressable(0.96f, onClick = onLocal).padding(vertical = 6.dp),
-                    )
-                }
+
                 Text(
                     stringResource(R.string.welcome_privacy),
                     color = AppText.copy(alpha = 0.5f), fontFamily = AppSans, fontSize = 13.sp, lineHeight = 18.sp,
