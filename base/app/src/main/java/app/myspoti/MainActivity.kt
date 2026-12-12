@@ -430,7 +430,7 @@ class MainActivity : AppCompatActivity() {
         signedIn = true
         // Load YouTube Music page for sign-in
         MyspotiRuntime.host.attach(root, visible = true)
-        MyspotiRuntime.host.loadUrl("https://music.youtube.com")
+        MyspotiRuntime.host.loadYouTube()
         android.widget.Toast.makeText(this, "YouTube Music - κάνε login", android.widget.Toast.LENGTH_LONG).show()
     }
 
