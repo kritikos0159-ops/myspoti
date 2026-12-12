@@ -1228,9 +1228,29 @@ private const val RECS_COUNT = 10
 
 /** The suggestions under an own playlist: tap to listen, "+" to add, "Refresh" for others. */
 private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: ContextViewModel, p: ContextPageModel, context: android.content.Context, currentSongId: Int) {
+    item(key = "recs-chips") {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp, 16.dp, 16.dp, 8.dp).horizontalScroll(rememberScrollState())
+        ) {
+            // More new tracks chip
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.loadRecs(p, refresh = true) },
+                label = { Text("Περισσότερα νέα κομμάτια", fontSize = 13.sp) },
+                leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.Close, null, Modifier.size(16.dp)) }
+            )
+            // Give me more pop chip
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.loadRecs(p, refresh = true) },
+                label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
+            )
+        }
+    }
     item(key = "recs-title") {
         LaunchedEffect(p.uri) { vm.loadRecs(p) }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(16.dp, 28.dp, 8.dp, 4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(16.dp, 12.dp, 8.dp, 4.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.recommended_songs), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(if (p.tracks.isEmpty()) R.string.recommended_songs_from_name else R.string.recommended_songs_from_songs),
@@ -1250,9 +1270,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
             onPlay = { SongPlayer.playSong(song.url, context, songs = listOf(song)) },
             onAdd = {
                 vm.takeRec(p, song)
+                // Fast add: don't wait for reload
                 com.music.spotui.data.api.SpotifySync.addTrackToPlaylist(context, p.uri.substringAfterLast(':'), song.spotifyTrackId) { ok ->
-                    if (ok) vm.reload()
-                    else android.widget.Toast.makeText(context, context.getString(R.string.playlist_change_refused), android.widget.Toast.LENGTH_SHORT).show()
+                    if (!ok) android.widget.Toast.makeText(context, context.getString(R.string.playlist_change_refused), android.widget.Toast.LENGTH_SHORT).show()
                 }
             },
             modifier = Modifier.animateItem(),
