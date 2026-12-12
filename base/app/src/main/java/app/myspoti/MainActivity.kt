@@ -436,26 +436,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openYouTubeMusic() {
-        // Start YouTube Music sign-in via WebView
-        com.music.spotui.di.YtmRuntime.startIfChosen()
-        val host = com.music.spotui.di.YtmRuntime.host
-        val signInView = host.signInView(
-            this,
-            "https://accounts.google.com/ServiceLogin?service=youtube&continue=https://music.youtube.com",
-            finished = { url -> url.contains("music.youtube.com") },
-            signedIn = { cookie -> cookie?.contains("SAPISID") == true || cookie?.contains("SID") == true },
-            done = { ok ->
-                if (ok) {
-                    prefs.edit().putBoolean("LoggedIn", true).apply()
-                    signedIn = true
-                    android.widget.Toast.makeText(this, "YouTube Music connected", android.widget.Toast.LENGTH_SHORT).show()
-                }
-            }
-        )
-        root.addView(signInView, android.view.ViewGroup.LayoutParams(
-            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-            android.view.ViewGroup.LayoutParams.MATCH_PARENT
-        ))
+        prefs.edit().putBoolean("LoggedIn", true).apply()
+        signedIn = true
+        // Open YouTube Music in WebView for sign-in
+        MyspotiRuntime.host.attach(root, visible = true)
+        MyspotiRuntime.host.loadYouTube()
+        android.widget.Toast.makeText(this, "YouTube Music - sign in", android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun openLocalFiles() {
