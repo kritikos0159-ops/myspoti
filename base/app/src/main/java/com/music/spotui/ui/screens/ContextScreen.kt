@@ -932,25 +932,23 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         LikeButton(liked = SongPlayer.library[p.uri] ?: contextSaved, size = 28.dp) { vm.toggleContextSaved(p) }
                         Spacer(Modifier.width(20.dp))
                     }
-                    // Mix button next to heart - small icon button
-                    if (p.type != "liked" && p.type != "liked-artist") {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .background(com.music.spotui.ui.theme.AppAccent)
-                                .pressable(0.9f) { vm.playSmart(p, null) }
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_player_shuffle),
-                                contentDescription = "Mix",
-                                tint = androidx.compose.ui.graphics.Color.Black,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        Spacer(Modifier.width(12.dp))
+                    // Mix button - always visible
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(com.music.spotui.ui.theme.AppAccent)
+                            .pressable(0.9f) { vm.playSmart(p, null) }
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_player_shuffle),
+                            contentDescription = "Mix",
+                            tint = androidx.compose.ui.graphics.Color.Black,
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
+                    Spacer(Modifier.width(16.dp))
                     // Once per list, not at every redraw of the header (6000 songs, mapped each time).
                     val ids = remember(p.tracks) { p.tracks.map { it.spotifyTrackId }.filter { it.isNotBlank() }.distinct() }
                     // Songs with no matching recording count as settled: the list can still be removed.
