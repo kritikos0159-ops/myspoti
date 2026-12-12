@@ -252,6 +252,13 @@ class ContextViewModel(
             if (tracks.isNotEmpty()) {
                 runCatching { MyspotiRuntime.api.playlists.addTracks(p.uri, tracks) }
                 reload()
+                viewModelScope.launch(Dispatchers.Main) {
+                    android.widget.Toast.makeText(Graph.app, "Προστέθηκαν ${tracks.size} τραγούδια", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                viewModelScope.launch(Dispatchers.Main) {
+                    android.widget.Toast.makeText(Graph.app, "Δεν βρέθηκαν νέα τραγούδια", android.widget.Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
