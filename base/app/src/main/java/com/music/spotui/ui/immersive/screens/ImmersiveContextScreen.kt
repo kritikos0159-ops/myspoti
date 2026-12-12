@@ -494,6 +494,29 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     onMove = { moving = !moving },
                 )
             }
+            // Chips at the top like official Spotify
+            if ((p.type == "playlist" || p.type == "album") && find.isBlank() && !p.isBlend) item(key = "top-chips") {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(Immersive.Gutter, 8.dp, Immersive.Gutter, 8.dp).horizontalScroll(rememberScrollState())
+                ) {
+                    androidx.compose.material3.FilterChip(
+                        selected = false,
+                        onClick = { vm.addNewTracks(p) },
+                        label = { Text("Περισσότερα νέα κομμάτια", fontSize = 13.sp) },
+                    )
+                    androidx.compose.material3.FilterChip(
+                        selected = false,
+                        onClick = { vm.loadRecs(p, refresh = true) },
+                        label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
+                    )
+                    androidx.compose.material3.FilterChip(
+                        selected = false,
+                        onClick = { vm.playSmart(p, null) },
+                        label = { Text("Mix", fontSize = 13.sp) }
+                    )
+                }
+            }
             // Someone else's collaborative playlist this account was never invited to.
             if (vm.collabLocked.value && !vm.editableContext.value) item(key = "collab-locked") {
                 Row(
