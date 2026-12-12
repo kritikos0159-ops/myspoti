@@ -1241,7 +1241,6 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
                 selected = false,
                 onClick = { vm.loadRecs(p, refresh = true) },
                 label = { Text("Περισσότερα νέα κομμάτια", fontSize = 13.sp) },
-                leadingIcon = { Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(16.dp)) }
             )
             // Give me more pop chip
             androidx.compose.material3.FilterChip(
