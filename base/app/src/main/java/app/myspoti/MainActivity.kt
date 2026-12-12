@@ -111,10 +111,7 @@ class MainActivity : AppCompatActivity() {
     private var showLook by mutableStateOf(false)
     /** The "new look" popup was already shown (or the onboarding look step covered it). */
     private var lookOffered by mutableStateOf(true)
-    /** The music account was chosen (before any sign-in on a new install). */
-    private var accountChosen by mutableStateOf(false)
-    /** Currently choosing the music account. */
-    private var choosingAccount by mutableStateOf(false)
+
 
     private val prefs get() = getSharedPreferences("myspoti_prefs", Context.MODE_PRIVATE)
     /** Android TV: the short TV version of the app (see [com.music.spotui.ui.tv.TvApp]). */
@@ -130,7 +127,6 @@ class MainActivity : AppCompatActivity() {
         // The user's rotation choice (portrait by default); changes are applied from the UI below.
         requestedOrientation = orientationFor(resources.configuration)
         signedIn = prefs.getBoolean("LoggedIn", false)
-        accountChosen = com.music.spotui.ui.screens.Setup.accountSeen(this)
         setupNeeded = com.music.spotui.ui.screens.Setup.needed(this)
         lookOffered = com.music.spotui.data.preferences.LookPref.isOffered(this)
         // A TV has one look of its own and no setup to go through (no battery or file prompts there).
@@ -156,21 +152,7 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            choosingAccount -> com.music.spotui.ui.screens.AccountChoiceScreen(
-                                onBack = { choosingAccount = false },
-                                onDone = { 
-                                    accountChosen = true
-                                    choosingAccount = false
-                                    com.music.spotui.ui.screens.Setup.setAccountSeen(this@MainActivity)
-                                    val provider = com.music.spotui.data.preferences.AccountProviderPref.id
-                                    when (provider) {
-                                        app.myspoti.api.account.AccountProviders.SPOTIFY -> showLogin()
-                                        app.myspoti.api.account.AccountProviders.YTMUSIC -> openYouTubeMusic()
-                                        else -> { signedIn = true }
-                                    }
-                                }
-                            )
-                            else -> WelcomeScreen(onLogin = { choosingAccount = true }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() }, onLocal = { openLocalFiles() })
+                            else -> WelcomeScreen(onLogin = { showLogin() }, onCookieLogin = { showCookieDialog = true }, onYouTube = { openYouTubeMusic() }, onLocal = { openLocalFiles() })
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.
