@@ -932,25 +932,22 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         LikeButton(liked = SongPlayer.library[p.uri] ?: contextSaved, size = 28.dp) { vm.toggleContextSaved(p) }
                         Spacer(Modifier.width(20.dp))
                     }
-                    // Mix button next to heart - with shuffle icon like official Spotify
+                    // Mix button next to heart - small icon button
                     if (p.type != "liked" && p.type != "liked-artist") {
-                        androidx.compose.material3.Button(
-                            onClick = { vm.playSmart(p, null) },
-                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                                containerColor = com.music.spotui.ui.theme.AppAccent
-                            ),
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                            modifier = Modifier.height(32.dp)
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(com.music.spotui.ui.theme.AppAccent)
+                                .pressable(0.9f) { vm.playSmart(p, null) }
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_player_shuffle),
-                                contentDescription = null,
+                                contentDescription = "Mix",
                                 tint = androidx.compose.ui.graphics.Color.Black,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(18.dp)
                             )
-                            Spacer(Modifier.width(4.dp))
-                            Text("Mix", color = androidx.compose.ui.graphics.Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(12.dp))
                     }
