@@ -933,7 +933,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         Spacer(Modifier.width(20.dp))
                     }
                     // Mix button next to heart - with shuffle icon like official Spotify
-                    if (p.type == "playlist" || p.type == "album") {
+                    if (p.type != "liked" && p.type != "liked-artist") {
                         androidx.compose.material3.Button(
                             onClick = { vm.playSmart(p, null) },
                             colors = androidx.compose.material3.ButtonDefaults.buttonColors(
