@@ -485,6 +485,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     onShuffle = ::onShuffle,
                     onToggleSaved = { vm.toggleContextSaved(p) },
                     onToggleSmart = ::toggleSmart,
+                    onLoadRecs = { vm.loadRecs(p, refresh = true) },
                     onAskRemoveDownloads = { askRemoveDownloads = true },
                     members = crew,
                     onMembers = { showMembers = true },
@@ -685,6 +686,7 @@ private fun ContextHeader(
     onShuffle: () -> Unit,
     onToggleSaved: () -> Unit,
     onToggleSmart: () -> Unit,
+    onLoadRecs: () -> Unit = {},
     onAskRemoveDownloads: () -> Unit,
     members: List<app.myspoti.api.PlaylistMember> = emptyList(),
     onMembers: () -> Unit = {},
@@ -836,7 +838,7 @@ private fun ContextHeader(
                 ImmersiveCircleButton(
                     icon = Icons.Rounded.Add,
                     contentDescription = "Νέα τραγούδια",
-                    onClick = { vm.loadRecs(p, refresh = true) },
+                    onClick = onLoadRecs,
                     tint = Immersive.Accent,
                 )
                 // The page's own songs, downloaded as a whole stay in step with the catalogue.
