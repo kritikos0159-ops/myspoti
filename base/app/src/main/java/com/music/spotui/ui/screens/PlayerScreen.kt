@@ -1349,6 +1349,25 @@ fun PlayerFull(
             modifier = Modifier
                 .size(28.dp)
                 .pressable {
+                    // Start song radio for current track
+                    val trackId = SongPlayer.currentTrackId
+                    if (trackId.isNotBlank()) {
+                        kotlinx.coroutines.MainScope().launch {
+                            val radio = app.myspoti.host.android.MyspotiRuntime.api.radio("spotify:track:$trackId")
+                            if (radio.isNotEmpty()) {
+                                playerViewModel.playSongs(radio, 0, context)
+                            }
+                        }
+                    }
+                }
+            ,
+            tint = Color.White,
+            imageVector = androidx.compose.material.icons.Icons.Default.Radio,
+            contentDescription = "Song Radio")
+        Icon(
+            modifier = Modifier
+                .size(28.dp)
+                .pressable {
                     SongPlayer.cycleRepeat()
 
 
