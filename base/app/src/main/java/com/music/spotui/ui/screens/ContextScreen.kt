@@ -230,25 +230,38 @@ class ContextViewModel(
         }
     }
 
-    /** Add new tracks from followed artists to the playlist. */
+    /** Add new tracks from followed artists and recommendations to the playlist. */
     fun addNewTracks(p: ContextPageModel) {
         viewModelScope.launch(Dispatchers.IO) {
             val inList = p.tracks.mapTo(HashSet()) { it.spotifyTrackId }
-            // Get new releases from followed artists
-            val newAlbums = runCatching { MyspotiRuntime.api.home.whatsNew(limit = 20) }
-                .getOrDefault(app.myspoti.api.Page(emptyList(), 0, 0, null))
             val tracks = mutableListOf<String>()
-            for (album in newAlbums.items.take(5)) {
-                val albumTracks = runCatching { MyspotiRuntime.api.catalog.albumTracks(album.uri, limit = 5) }
+            
+            // 1. Get new releases from followed artists
+            val newAlbums = runCatching { MyspotiRuntime.api.home.whatsNew(limit = 10) }
+                .getOrDefault(app.myspoti.api.Page(emptyList(), 0, 0, null))
+            for (album in newAlbums.items.take(3)) {
+                val albumTracks = runCatching { MyspotiRuntime.api.catalog.albumTracks(album.uri, limit = 3) }
                     .getOrDefault(app.myspoti.api.Page(emptyList(), 0, 0, null))
                 for (track in albumTracks.items) {
                     if (track.uri.substringAfterLast(':') !in inList) {
                         tracks += track.uri
-                        if (tracks.size >= 10) break
+                        if (tracks.size >= 5) break
                     }
                 }
-                if (tracks.size >= 10) break
+                if (tracks.size >= 5) break
             }
+            
+            // 2. Get recommendations based on the playlist
+            val skip = inList.map { "spotify:track:$it" }
+            val recs = runCatching { MyspotiRuntime.api.playlists.recommended(p.uri, limit = 10, skip = skip) }
+                .getOrDefault(emptyList())
+            for (track in recs) {
+                if (track.uri.substringAfterLast(':') !in inList && track.uri !in tracks) {
+                    tracks += track.uri
+                    if (tracks.size >= 10) break
+                }
+            }
+            
             if (tracks.isNotEmpty()) {
                 runCatching { MyspotiRuntime.api.playlists.addTracks(p.uri, tracks) }
                 reload()
