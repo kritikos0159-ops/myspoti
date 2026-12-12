@@ -836,7 +836,7 @@ private fun ContextHeader(
                 )
                 // New songs button
                 ImmersiveCircleButton(
-                    icon = Icons.Rounded.Add,
+                    icon = Icons.Outlined.AddCircleOutline,
                     contentDescription = "Νέα τραγούδια",
                     onClick = onLoadRecs,
                     tint = Immersive.Accent,
