@@ -486,6 +486,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     onToggleSaved = { vm.toggleContextSaved(p) },
                     onToggleSmart = ::toggleSmart,
                     onLoadRecs = { vm.addNewTracks(p) },
+                    onPlaySmart = { vm.playSmart(p, null) },
                     onAskRemoveDownloads = { askRemoveDownloads = true },
                     members = crew,
                     onMembers = { showMembers = true },
@@ -687,6 +688,7 @@ private fun ContextHeader(
     onToggleSaved: () -> Unit,
     onToggleSmart: () -> Unit,
     onLoadRecs: () -> Unit = {},
+    onPlaySmart: () -> Unit = {},
     onAskRemoveDownloads: () -> Unit,
     members: List<app.myspoti.api.PlaylistMember> = emptyList(),
     onMembers: () -> Unit = {},
@@ -827,11 +829,11 @@ private fun ContextHeader(
                     onClick = onToggleSaved,
                     tint = if (saved) Immersive.Accent else Immersive.Text,
                 )
-                // Mix button
+                // Mix button - always starts the mix
                 ImmersiveCircleButton(
                     icon = Icons.Rounded.Shuffle,
                     contentDescription = "Mix",
-                    onClick = onToggleSmart,
+                    onClick = onPlaySmart,
                     tint = Immersive.Accent,
                 )
                 // New songs button
