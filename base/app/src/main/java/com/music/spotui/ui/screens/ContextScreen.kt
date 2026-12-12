@@ -232,12 +232,6 @@ class ContextViewModel(
 
     /** Add new tracks from followed artists and recommendations to the playlist. */
     fun addNewTracks(p: ContextPageModel) {
-        if (p.type != "playlist" || !editableContext.value) {
-            viewModelScope.launch(Dispatchers.Main) {
-                android.widget.Toast.makeText(Graph.app, "Μόνο σε δικές σου playlists", android.widget.Toast.LENGTH_SHORT).show()
-            }
-            return
-        }
         viewModelScope.launch(Dispatchers.IO) {
             val inList = p.tracks.mapTo(HashSet()) { it.spotifyTrackId }
             val tracks = mutableListOf<String>()
