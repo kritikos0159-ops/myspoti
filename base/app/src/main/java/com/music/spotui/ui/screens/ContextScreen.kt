@@ -1257,7 +1257,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
             // Reshuffle button
             androidx.compose.material3.FilterChip(
                 selected = false,
-                onClick = { vm.play(p, p.tracks.random(), TrackOrder(shuffle = true)) },
+                onClick = { val shuffled = p.tracks.shuffled(); vm.play(p, shuffled.first(), TrackOrder()) },
                 label = { Text("Reshuffle", fontSize = 13.sp) }
             )
         }
