@@ -1248,6 +1248,18 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
                 onClick = { vm.loadRecs(p, refresh = true) },
                 label = { Text("Δώσε μου κι άλλο pop", fontSize = 13.sp) }
             )
+            // Mix button
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.playSmart(p, null) },
+                label = { Text("Mix", fontSize = 13.sp) }
+            )
+            // Reshuffle button
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { vm.play(p, p.tracks.random(), TrackOrder(shuffle = true)) },
+                label = { Text("Reshuffle", fontSize = 13.sp) }
+            )
         }
     }
     item(key = "recs-title") {
