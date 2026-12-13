@@ -122,8 +122,8 @@ object SongPlayer {
      */
     private val adState = mutableStateOf(false)
     val adPlaying: Boolean get() = adState.value
-    @Volatile private var durationMs = 0L
-    @Volatile private var positionMs = 0L
+    @Volatile internal var durationMs = 0L
+    @Volatile internal var positionMs = 0L
     @Volatile private var positionAt = 0L
     /** The page says it plays, but nothing is heard (see [onSoundStalled]): the clock waits. */
     @Volatile private var soundStalled = false

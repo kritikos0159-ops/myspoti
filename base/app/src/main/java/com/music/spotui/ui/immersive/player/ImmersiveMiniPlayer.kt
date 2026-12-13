@@ -97,8 +97,22 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(MINI_HEIGHT / 2)
     val capsuleSource = remember { MutableInteractionSource() }
 
+    val progress = remember {
+        // Approximate progress from SongPlayer (updated frequently enough for a thin bar)
+        androidx.compose.runtime.mutableStateOf(0f)
+    }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            val dur = com.music.spotui.di.SongPlayer.durationMs
+            val pos = com.music.spotui.di.SongPlayer.positionMs
+            progress.value = if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else 0f
+            kotlinx.coroutines.delay(500)
+        }
+    }
+
+    Box(modifier) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .height(MINI_HEIGHT)
             // Where the Classic sheet rises from; kept up to date for the pages that read it.
@@ -185,6 +199,25 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
         }
     }
 }
+        // Thin progress line (Prism-style) under the capsule
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(2.dp)
+                .padding(horizontal = 16.dp)
+                .clip(RoundedCornerShape(1.dp))
+                .background(Color.White.copy(alpha = 0.18f))
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(progress.value)
+                    .height(2.dp)
+                    .background(Immersive.Text.copy(alpha = 0.85f))
+            )
+        }
+    }
+
 
 
 /**
