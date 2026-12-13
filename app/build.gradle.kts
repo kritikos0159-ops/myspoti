@@ -772,10 +772,16 @@ tasks.withType<Test>().configureEach {
 }
 
 // Force lower compile SDK requirement for CI
+    }
+}
+
 configurations.all {
-    resolutionStrategy.eachDependency { details ->
+    resolutionStrategy.eachDependency { details: org.gradle.api.artifacts.DependencyResolveDetails ->
         if (details.requested.group.startsWith("androidx") || details.requested.group.startsWith("dev.chrisbanes")) {
-            details.useVersion(details.requested.version?.replace("2.10", "2.8") ?: details.requested.version)
+            val v = details.requested.version
+            if (v != null && v.contains("2.10")) {
+                details.useVersion(v.replace("2.10", "2.8"))
+            }
         }
     }
 }
