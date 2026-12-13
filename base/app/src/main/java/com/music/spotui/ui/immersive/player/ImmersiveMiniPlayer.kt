@@ -22,6 +22,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
@@ -106,6 +107,7 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
     val buffering = SongPlayer.isBuffering
     val shape = RoundedCornerShape(MINI_HEIGHT / 2)
     val capsuleSource = remember { MutableInteractionSource() }
+    var showOptions by remember { mutableStateOf(false) }
 
     val progress = remember {
         // Approximate progress from SongPlayer (updated frequently enough for a thin bar)
@@ -131,7 +133,12 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
             .immersiveGlassSurface(shape, interactionSource = capsuleSource)
             .background(Color(0xFF1A0A0A).copy(alpha = 0.15f))
             .clip(shape)
-            .clickable(interactionSource = capsuleSource, indication = null) { PlayerSheet.show() }
+            .combinedClickable(
+                interactionSource = capsuleSource,
+                indication = null,
+                onClick = { PlayerSheet.show() },
+                onLongClick = { showOptions = true },
+            )
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -263,6 +270,11 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
                 .padding(start = 6.dp)
                 .graphicsLayer { alpha = 0.7f },
             fontSize = 12.sp,
+        )
+    }
+    if (showOptions) {
+        com.music.spotui.ui.immersive.sheets.ImmersiveSongOptionsSheet(
+            onDismiss = { showOptions = false }
         )
     }
 }
