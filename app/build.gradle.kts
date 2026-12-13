@@ -20,12 +20,12 @@ room {
 
 android {
     namespace = "com.prism.music"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.prism.music"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 72
         versionName = "1.8.9.5"
         vectorDrawables { useSupportLibrary = true }
