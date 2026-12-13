@@ -428,7 +428,7 @@ fun ImmersivePlayer(
                                 scaleX = scale
                                 scaleY = scale
                                 alpha = 1f - opened
-                                shadowElevation = 10.dp.toPx() * (1f - p()) * (1f - opened)
+                                shadowElevation = 16.dp.toPx() * (1f - p()) * (1f - opened)
                                 shape = ArtCorner
                                 clip = true
                             }

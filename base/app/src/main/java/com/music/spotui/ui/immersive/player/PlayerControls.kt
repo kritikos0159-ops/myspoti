@@ -239,7 +239,7 @@ internal fun TransportRow(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
 ) {
-    val playSize = 88.dp
+    val playSize = 96.dp
     val playTouch = 92.dp
     Row(
         modifier = Modifier.fillMaxWidth(),
