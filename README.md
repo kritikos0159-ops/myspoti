@@ -1,218 +1,220 @@
-# Myspoti
+<div align="center">
 
-[![Latest release](https://img.shields.io/github/v/release/kota-zo/myspoti?label=release)](https://github.com/kota-zo/myspoti/releases/latest)
-[![License: GPL-3.0](https://img.shields.io/github/license/kota-zo/myspoti)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jXKnGVFnGS)
+<img src="docs/screenshots/icon.png" width="96" alt="Prism app icon">
 
-**Spotify without ads, on a free account.** Your own Spotify account, playlists and Wrapped, in a native Android app that blocks the ads, with offline downloads through extensions you install.
+# Prism
+
+**Your music, refracted.**<br>
+A free YouTube Music app for Android phones and TVs.<br>
+Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.
+
+[![Latest release](https://img.shields.io/github/v/release/Yigder/Prism?label=download&color=7c4dff)](../../releases/latest)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20Prism-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/yigder)
+
+### [⬇ Download Prism.apk](../../releases/latest/download/Prism.apk)
+
+[What's new](../../releases/latest) · [All changes](CHANGELOG.md) · [Watch the film](../../releases/download/v1.8.6/Prism-1.8.6-film.mp4)
+
+<a href="../../releases/download/v1.8.6/Prism-1.8.6-film.mp4"><img src="docs/screenshots/canvas-loop.webp" width="720" alt="Prism 1.8.6, Prism Canvas: a music video's loop fills the player and the controls fade away. Click to watch the one-minute film."></a>
+
+<img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
+<img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
+<img src="docs/screenshots/lyrics.jpg" width="24%" alt="Lyrics that light up word by word">
+<img src="docs/screenshots/sing.jpg" width="24%" alt="Sing: the voice taken out of the song">
+
+</div>
+
+> [!NOTE]
+> Prism is an independent, unofficial app. It is not affiliated with, endorsed by, or connected to Google, YouTube or YouTube Music.
+
+## Install
+
+1. Download **[Prism.apk](../../releases/latest/download/Prism.apk)** on your phone (Android 8.0 or newer).
+2. Open it. Android will ask you to allow installs from your browser or file manager.
+3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
+
+Updates: when there's a new version, tap the banner on Home. Your downloads, history and settings are kept.
+
+**On a TV** (Android TV or Google TV): type code **8986606** into the Downloader app on the TV. Or, on your phone, turn on Settings → Speakers, TVs & browser → Share Prism with a TV, then type the address it shows into the TV.
+
+### If Android says "App was denied access"
+
+The optional lock screen player and the optional floating lyrics need a permission called "Display over other apps". From Android 13, Android may refuse it at first, because Prism doesn't come from a store. To allow it:
+
+1. Open Prism's App info page, and tap ⋮ at the top right.
+2. Tap **Allow restricted settings**.
+3. Go back and allow the permission.
+
+Prism walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen and, if you turn on floating lyrics, to show their small bubble over other apps. Nothing else is ever drawn over other apps, and turning floating lyrics off takes the bubble away at once.
+
+## New in 1.8.7
+
+It just plays: this release is about the song you picked playing, and playing on.
+
+- **No more skips from a network hiccup:** Prism tries again from the same place, and waits when the phone is offline.
+- **"This song can't be played" on one Wi-Fi network:** Prism tries another way and remembers what worked there.
+- **Is playback working?** A check in Settings → Backup & about that says, in plain words, what works on your phone and network.
+- **The right lyrics:** another song's lyrics are refused, and missing lyrics come back sooner.
+- **Keep lyrics showing:** the line being sung stays over a full-screen Canvas.
+- **Lighter:** the open player asks less of the phone's processor.
+
+Everything is worked out on your phone. See every change in the [changelog](CHANGELOG.md).
+
+## What Prism does
+
+<table>
+<tr>
+<td width="25%"><img src="docs/screenshots/lyrics.jpg" alt="Word-by-word lyrics"></td>
+<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Immersive mode"></td>
+<td width="50%">
+
+### Lyrics, word by word
+Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video. If you like, the sung line can also show along the bottom of music videos or in a small bubble over your other apps, and you can share a few lines as a picture.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/sing.jpg" alt="Sing"></td>
+<td><img src="docs/screenshots/dj.jpg" alt="DJ mode in the queue"></td>
+<td>
+
+### Sing and DJ mode
+**Sing** takes the singer's voice out of the song, so you can sing along to the real track. **DJ mode** puts your queue in an order where each song blends into the next.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/home.jpg" alt="Home"></td>
+<td><img src="docs/screenshots/mix.jpg" alt="A Daily Mix"></td>
+<td>
+
+### Mixes made on your phone
+Daily Mixes, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/replay.jpg" alt="Replay"></td>
+<td><img src="docs/screenshots/rewind.jpg" alt="Rewind story"></td>
+<td>
+
+### Replay and Rewind
+See your top songs, artists and genres for any time you pick. Every December, you get a **Rewind** story of your year to share.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/recognize.jpg" alt="Song recognition"></td>
+<td><img src="docs/screenshots/podcasts.jpg" alt="Podcasts"></td>
+<td>
+
+### Find songs, and podcasts too
+Find out what song is playing around you. Listen to podcasts with speed control, skip buttons, and a memory of where you stopped.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/player.jpg" alt="Now playing"></td>
+<td><img src="docs/screenshots/account.jpg" alt="Prism Account"></td>
+<td>
+
+### No account needed
+Make playlists and save albums without signing in. Or sign in to sync your likes, playlists, albums and artists with YouTube Music.
+
+</td>
+</tr>
+</table>
+
+### Prism on your TV
+
+Big lyrics, music videos and Sing, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
 
 <p align="center">
-  <img src="docs/screenshots/banner.jpg" alt="Myspoti in its two looks: the Immersive home and player, the Classic player and an artist page" width="100%">
+<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Prism TV's Home: Quick picks and holiday mixes">
+<img src="docs/screenshots/tv-player.jpg" width="49%" alt="Prism TV's full-screen player">
 </p>
 
-<p align="center">
-  <a href="https://github.com/kota-zo/myspoti/releases/latest"><b>⬇ Download the latest APK</b></a>
-</p>
+### And more
 
-<p align="center"><sub>The Immersive look and many ideas come from <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a>: see <a href="#bitchord">Credits</a>.</sub></p>
+| | |
+|---|---|
+| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Look, share it, or try one from the community. |
+| **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
+| **Offline** | Download songs with their lyrics and covers. Prism can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
+| **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |
+| **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Prism from a browser, or move playback to another phone. |
+| **Listen together** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code. |
+| **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
+| **Bring your history** | Bring in your plays and playlists from Spotify's data download, YouTube Music or Last.fm. They stay on your phone. |
+| **Connect other services** | Optional Last.fm scrobbling and Discord status. Spotify connects through a free developer app you make yourself, not a regular Spotify sign-in, and Prism walks you through it. |
+| **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
+| **Your language** | Prism comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
+| **Slower phones** | Performance mode is one switch that makes Prism much lighter to run. |
 
-<p align="center">
-  <a href="https://ko-fi.com/myspoti"><img src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Support Myspoti on Ko-fi" height="56"></a>
-  <a href="https://github.com/sponsors/kota-zo"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-%E2%9D%A4-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor kota-zo on GitHub" height="56"></a>
-</p>
+<img src="docs/screenshots/android-auto-lyrics.jpg" width="600" alt="Prism on Android Auto, the sung line shown in place of the song title">
 
-## Why Myspoti
+> [!WARNING]
+> **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Devices & connections → Android Auto, or with the lyrics button on the car's player.
 
-### 🚫 Spotify with no ads, on a free account
-No audio ads, no video ads, no banners, and no 30-second break between songs. Myspoti switches off the ad breaks of Spotify's own player, so a free account plays like Premium: pick any song, skip as much as you want. No Premium, no modified Spotify app, nothing to root.
+**Prism not in Android Auto's list?** Android Auto hides apps that don't come from the Play Store. Open Android Auto's settings, tap the version number about 10 times, then in the ⋮ menu → Developer settings turn on **Unknown sources**.
 
-### ⬇️ Offline downloads, through extensions
-Myspoti has no download source of its own. Install a **download-source extension** (Settings, Extensions) and you can download a song, an album, a playlist or all your Liked Songs, and listen with no connection: on the plane, in the metro, with no data. The extension decides where the files come from and in which formats (FLAC, M4A or MP3); Myspoti keeps them encrypted on your phone, refuses a file that is not the song's length, and keeps downloaded playlists in step: songs you add on Spotify download by themselves.
+## Privacy
 
-### ✨ And everything you expect from Spotify, and more
-Your home, search, library, playlists, podcasts, Spotify Connect and Android Auto, plus **word-by-word lyrics**, **official music videos** and **song meanings from Genius**.
+There is no Prism server and no tracking. Your history, recommendations, downloads and settings stay on your phone. If you sign in, your session is stored only inside the app.
 
-## What is it?
+Prism connects directly from your phone to YouTube Music, to lyric services, and to a few music services for genres and release dates. A few features also send what they need to work:
 
-Myspoti is a Spotify app for Android that you install yourself. You sign in with your usual Spotify account, on Spotify's own login page: Myspoti never sees your password. A free account is enough.
+- **Song recognition** sends an audio fingerprint to Shazam, never the sound itself.
+- **Lyrics translation** and some pronunciation guides send the lyrics' text to Google Translate.
+- **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
+- **Extras you turn on,** such as Last.fm, Spotify, Discord, Wikipedia bios and RSS podcasts, talk to those services.
 
-Under the hood, the official Spotify Web Player plays the music, hidden inside the app, with your phone's DRM. Myspoti draws its own screens on top and drives it. Your plays are reported to Spotify exactly as in a browser: they count for the artists, in your history and in your Wrapped.
+Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
 
-## Get started
+The only thing Prism draws over other apps is the floating lyrics bubble, and only while you have that setting on (it's off until you turn it on). Turn it off and the bubble goes at once.
 
-1. Download the APK from the [latest release](https://github.com/kota-zo/myspoti/releases/latest) and open it (Android 10 or later). Android asks once to allow installs from your browser or file manager.
-2. Tap **Log in with Spotify** and sign in.
-3. Pick the sound quality, allow what you want (notifications, Bluetooth, local files…), and you are in.
+## Support Prism
 
-New versions are offered inside the app: one tap downloads and installs them.
+Prism is free, and I build it in my spare time. If you enjoy it, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/yigder)**. Every tip helps, and none is expected.
 
-Each release carries four APKs:
-- `Myspoti-<version>-ARMv8.apk`: almost every phone from the last ten years (64-bit). When in doubt, take this one.
-- `Myspoti-<version>-ARMv7.apk`: older or entry-level 32-bit phones (an app such as CPU-Z or Device Info shows which one yours is; if ARMv8 refuses to install, take this one).
-- `Myspoti-<version>-universal.apk`: both in one, larger.
-- `Myspoti-<version>-TV.apk`: Android TV and Google TV (the same app; on a TV it opens its TV screens).
+<a href="https://ko-fi.com/yigder"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support Prism on Ko-fi"></a>
 
-Betas are `Myspoti-Beta-<version>-...`. The in-app update picks the right one by itself.
+## Help out
 
-Obtainium (add `https://github.com/kota-zo/myspoti`; the stable app and the beta app are two apps):
-- **Stable** (`app.myspoti.stable`): leave "Include prereleases" off and set the APK filter to `^Myspoti-[0-9].*-ARMv8\.apk$` (or `-ARMv7`, `-TV`).
-- **Beta** (`app.myspoti`): turn "Include prereleases" on and set the APK filter to `^Myspoti-Beta-.*-ARMv8\.apk$` (or `-ARMv7`, `-TV`).
-- Betas are named `<next version>-beta.<n>` (`2.2.1-beta.1`, then `2.2.1-beta.2`...), marked prerelease on GitHub, and always newer than the last stable.
-
-## What you get
-
-**Listening**
-- No ads (see above).
-- Home, search, Browse, New releases, Your Library with folders, artist, album, playlist and profile pages, with Spotify's own content.
-- Pick any song: shuffle (Spotify's, or Myspoti's own that plays every song once before any repeats), Smart Shuffle, the queue (drag to reorder), repeat (all, the song for good, the song once), crossfade, sleep timer.
-- For extension, downloaded and device songs: a 10-band **equalizer** with presets, playback speed and skip silence; **Stats for nerds** shows the codec, sample rate, bit depth, bitrate and output of what plays.
-- Podcasts and audiobooks, with their own player (speed, ±15 s, mark as played).
-- Spotify Connect, Jam, Bluetooth with your headphones' name, lock screen, notification, widget and Android Auto.
-
-**Lyrics and videos**
-- Synced lyrics, word by word when a source has the timing (or line by line, your choice in Settings), with translation.
-- **Song meanings from Genius**: a light bulb for the story of the song, and a long press on an underlined line for its explanation, translated into your language.
-- **Official music videos**, in sync with the song, in full screen if you like. Play them silently over the song, or hear the clip's own sound while the song keeps counting on Spotify.
-
-**Your playlists**
-- Create, edit (name, description, cover), sort, make public, private or collaborative.
-- **Add songs** from a Spotify search inside the playlist, with suggestions.
-- **Collaborative playlists**: invite friends with a link, see who is in, and who added each song.
-- Share any song, album, artist or playlist as a **Spotify Code** (scannable in the Spotify app) or a link.
-
-**Offline**
-- With a download-source extension installed: download songs, albums, playlists and Liked Songs, in the formats the extension offers (or re-encoded to small AAC on the phone).
-- Downloads are encrypted and stay in Myspoti. Lists you downloaded stay in step with Spotify.
-- Your local audio files too.
-
-**Extensions**
-- Scripts written by other people, in a sandbox: lyrics from other sources, where a song's audio or download comes from, Home sections, menu entries, tools that use your Spotify account.
-- Installing shows what an extension will do (each action with its author's reason, the critical ones marked) and asks for one tick: you install it on your own responsibility. An extension gets every action it lists, or is not installed; an update that asks for more waits for your OK and shows only what changes.
-- With an audio-source extension on, every song you play (from a list, search, an artist, Recents, a link or shuffle) is asked there first, and plays on Spotify when it has nothing.
-- An extension can bring its own settings to Settings, Playback or Downloads (its quality, per network if it likes): the first source of the order shows its own, and an extension above Spotify replaces Spotify's quality settings there.
-- New to extensions? [The user guide](docs/extensions/GUIDE.md): the kinds, installing one, the order of the sources, and what to do when one does not work (Android Auto and Android TV too).
-- For authors: [the extensions API](docs/extensions/API.md), and a desktop runner to test without a phone.
-
-**And also**
-- Your recap: your top songs, artists and albums, kept on your phone.
-- **Live Radio**, off until you turn it on (Settings, Playback): internet radio from the free [Radio Browser](https://www.radio-browser.info) directory, https streams only, favorites kept on your phone. Searches go to Radio Browser, and each station's logo and stream come from that station's own server.
-- 69 languages and regional variants, following the phone or picked by hand.
-- Data saver, battery saver, AMOLED black, accent colour.
-
-## New since 1.1
-
-Version 2.0 is a new app, rebuilt from the ground up.
-
-- 🚀 **A new engine**: faster screens, quicker skips, and playback that recovers by itself when Spotify's player stumbles.
-- 🚫 **Ads stopped at the source** instead of skipped.
-- 🎧 **Downloads through extensions** instead of built-in YouTube audio, encrypted on your phone.
-- 🎤 **Word-by-word lyrics**, from more sources, with **Genius song meanings**.
-- 🎬 **Music videos with their own sound**, in full screen, in better quality.
-- 👥 **Collaborative playlists**, an **Add songs** screen, and full playlist editing.
-- 🔀 **Smart Shuffle**, a draggable queue, crossfade.
-- 🎙️ **Podcasts and audiobooks** are back, with their own player and downloads.
-- 📷 **Spotify Codes** to share, and profiles, Recents, Browse and New releases.
-- 🌍 **Four new languages**, in-app updates and a diagnostic report you can send in one tap.
-
-Every change is in the [changelog](CHANGELOG.md).
-
-## Screenshots
-
-Two looks, switched in Settings, Display.
-
-**Immersive**
-
-| Home | Player |
-|:---:|:---:|
-| <img src="docs/screenshots/immersive-home.jpg" width="200" alt="Immersive home"> | <img src="docs/screenshots/immersive-player.jpg" width="200" alt="Immersive player"> |
-
-**Classic**
-
-| Home | Player | Artist | Album |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/home.jpg" width="200" alt="Classic home"> | <img src="docs/screenshots/player.jpg" width="200" alt="Classic player"> | <img src="docs/screenshots/artist.jpg" width="200" alt="Artist"> | <img src="docs/screenshots/album.jpg" width="200" alt="Album"> |
-
-## Questions
-
-**Is it safe for my account?** Myspoti talks to Spotify the way its web player does, and you sign in on Spotify's own page. Blocking ads is still against Spotify's Terms of Use (see the disclaimer below).
-
-**"Spotify refused to play this"?** Some new or free accounts get refused by Spotify. Settings → **Export a diagnostic report** and send it on [Discord](https://discord.gg/jXKnGVFnGS) or in an [issue](https://github.com/kota-zo/myspoti/issues): it holds the app's recent log (what Spotify answered) and your phone's model, never your password or your login tokens.
-
-**Do downloads count in my Wrapped?** They always count in Myspoti's own recap. With **Sync downloaded songs with Spotify** (Settings → Playback, on by default), a downloaded song played online also plays muted on Spotify so your other devices see and control it; whether Spotify counts that play is up to Spotify and not guaranteed. Offline, or with the setting off, the file plays only from the phone and nothing is reported. Streamed songs and music videos count as usual.
-
-**What leaves my phone?** Your plays go to Spotify. Lyrics are looked up on lyrics sites, song meanings on Genius, translations on Google Translate, music videos on YouTube, and downloads on the hosts your download-source extension names (shown before you install it). Live Radio, once turned on, searches [Radio Browser](https://www.radio-browser.info) and loads each station's logo and stream from that station's own server. Nothing is sent to the developer.
-
-## Not included
-
-- No DRM circumvention, and no Spotify audio download: offline songs come from the download-source extension you install, and a song it has no file for is marked unavailable. Myspoti ships no download source of its own.
-- No ad is ever marked as heard.
-
-## Disclaimer
-
-Blocking ads goes against Spotify's Terms of Use, and Spotify may suspend accounts that do it. Use this app at your own risk. If you can, support artists with Premium or by buying their music.
-
-Not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB.
-
-## Support
-
-Myspoti is free, has no ads and is made in my spare time. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/myspoti) or [GitHub Sponsors](https://github.com/sponsors/kota-zo), also from **About** in the app. Nothing is locked behind a donation.
-
-News, help and ideas: the [Discord server](https://discord.gg/jXKnGVFnGS). Bugs and requests: [GitHub issues](https://github.com/kota-zo/myspoti/issues).
-
-## For developers
-
-The Android project is in `base/`, in seven Gradle modules:
-
-- **`:api`** is the contract the UI talks to: plain Kotlin models and interfaces (player, search, catalog, library, playlists, home, podcasts, users, lyrics, devices, Jam).
-- **`:api-spotify`** implements it on Spotify's Web Player. Playback stays in the official player, in a hidden WebView (`:host-android`), driven by a small bridge script. Catalog, search and library calls go straight to Spotify's servers. When Spotify ships a new Web Player, the app reads its new operation list by itself.
-- **`:host-android`** is that WebView, plus the playback service (media session, notification, Android Auto browsing) and the app's Android-only pieces (logbook, covers).
-- **`:host-cdp`** runs the same API on desktop Chrome, so the whole API is tested against the real Web Player without a phone.
-- **`:extensions`** is the sandbox third-party scripts run in (manifest, permissions, catalogue), plain JVM: an extension runs the same on a desktop. **`:extensions-cli`** is that desktop runner.
-- **`:app`** is the Compose UI, in its Classic and Immersive looks.
-
-More: [`base/api-spotify/README.md`](base/api-spotify/README.md) and [`docs/api`](docs/api).
-
-Requirements: JDK 17+ and the Android SDK (compileSdk 37).
-
-```bash
-cd base
-./gradlew assembleDebug
-./gradlew testDebugUnitTest
-```
-
-Live API tests (desktop Chrome with a signed-in Web Player):
-
-```bash
-google-chrome --user-data-dir="$HOME/.myspoti-chrome" --remote-debugging-port=9222
-./gradlew :host-cdp:test -Pcdp=http://localhost:9222
-```
-
-Every push builds and tests on GitHub Actions. A `vX.Y.Z` tag publishes a stable APK in Releases and a `vX.Y.Z-beta.N` tag a beta one (a prerelease, `tools/check_tag.py` checks the number).
+Bug reports and ideas are welcome in [Issues](../../issues). To build Prism or send a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-### BitChord
+Prism doesn't copy artwork, fonts or code from other apps, but many of its ideas and sources come from elsewhere.
 
-Myspoti owes a lot to [BitChord](https://github.com/kushagrasinghx/BitChord) by kushagrasinghx and its contributors (GPL-3.0-or-later), in code and in ideas:
-- **The Immersive look** is ported from it: the player and its mesh backdrop, the swept word-by-word lyrics, the queue panel, the glass tab bar, the top bars, the sheets, the motion and the Home, Search, Library, artist, album, playlist, profile and podcast pages.
-- **The equalizer** of the songs the app plays itself: its filters and the way a change glides.
-- **Ideas** that shaped the app, DJ-style transitions between songs first of all: Myspoti's AutoMix is its own code, but the idea and the way the mix shows in the player come from BitChord's Automix.
+**Ideas**
 
-Every file taken from BitChord keeps its GPL-3.0-or-later header and names the BitChord file it comes from; the full list is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md#bitchord--gpl-30-or-later). Thank you, BitChord.
+- **Apple Music:** artist pages, starred album tracks, artist name styles, animated covers and Sing's controls. **BitChord**, itself modeled on Apple Music, inspired the player.
+- **Spotify:** Daily Mixes, Release Radar, Smart Shuffle, Blend, Crossfade, DJ-style mixing, share cards, and Listen Together (from Spotify Jam). **Spotify Wrapped** inspired Replay and Rewind.
+- **Spotify Connect** and **Apple's Handoff:** playing on and moving music between devices. Open-source projects such as [pychromecast](https://github.com/home-assistant-libs/pychromecast) and [node-castv2](https://github.com/thibauts/node-castv2) document how Google Cast works.
 
-### Others
+**Sources and code**
 
-- UI derived from [Spotui](https://github.com/Spotui/Spotui) / [Metrolist](https://github.com/MetrolistGroup/Metrolist) (GPL-3.0); Spotui also gave the DASH-to-FLAC remux.
-- [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) (GPL-3.0): music videos.
-- [Reorderable](https://github.com/Calvin-LL/Reorderable) (Apache-2.0): dragging the rows of the queue.
-- Lyrics: [LRCLIB](https://lrclib.net), LyricsPlus, lrc.red, Kugou and NetEase; song meanings: [Genius](https://genius.com).
-- [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0) and the [Manrope](https://github.com/googlefonts/manrope) font (SIL OFL 1.1, see `base/licenses/`).
+- **Music and song info:** YouTube Music. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer.
+- **Lyrics:** [Better Lyrics](https://betterlyrics.org), NetEase, KuGou, LyricsPlus, Bini, [LRCLIB](https://lrclib.net), Unison, Genius and YouTube Music. Lyrics belong to their rights holders.
+- **Animated covers:** Apple Music, Tidal and the ViVi Music canvas list.
+- **Playlist import:** handed off to [TuneMyMusic](https://www.tunemymusic.com), a separate service. Prism shares nothing with it.
+- **Signed-in playback:** [yt-dlp's EJS solver](https://github.com/yt-dlp/ejs) (Unlicense), with [meriyah](https://github.com/meriyah/meriyah) and [astring](https://github.com/davidbonnet/astring).
+- **Song recognition:** Shazam's service, with the fingerprint code ported from [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0).
+- **Sing:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Headphone correction:** [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT).
+- **Fonts:** Outfit, Manrope, Plus Jakarta Sans, Urbanist, Nunito, Fraunces, Geist Mono, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.
+- **Libraries:** [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor), [Haze](https://github.com/chrisbanes/haze), [Coil](https://coil-kt.github.io/coil/), Media3 ExoPlayer and more. The app lists them all with their licenses in Settings → Backup & about → Open-source licenses.
+- **The film's music:** "Minimal Tech" by PaulYudin (Pixabay).
 
-Full notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+All trademarks belong to their owners.
 
 ## License
 
-GPL-3.0. If you reuse this code, you must credit Myspoti, keep the license notices and
-publish your complete source under GPL-3.0. Closed-source or uncredited copies are
-violations and will be reported to the hosting platform (DMCA takedown). See also
-[`AGENTS.md`](AGENTS.md).
+Copyright (C) 2026 Yigder
+
+Prism is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but without any warranty; see the license for details.
+
+The license covers Prism's own code. The libraries it's built with keep their own licenses. Music, artwork, lyrics and the YouTube and YouTube Music names belong to their respective owners, and Prism is not affiliated with Google or YouTube.
