@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.music.spotui.data.preferences.LiquidGlassPref
 import com.music.spotui.ui.immersive.Immersive
+
+/** Soft Christmas red tint used by immersive glass surfaces. */
+private val CHRISTMAS_TINT = Color(0xFFC41E3A).copy(alpha = 0.08f)
 import com.music.spotui.ui.immersive.motion.ImmersiveMotion
 import com.music.spotui.ui.immersive.shell.backdrop.Backdrop
 import com.music.spotui.ui.immersive.shell.backdrop.backdrops.LayerBackdrop
