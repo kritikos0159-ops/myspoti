@@ -216,7 +216,7 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
         val snowPhase by snowTransition.animateFloat(
             initialValue = 0f,
             targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing)),
+            animationSpec = infiniteRepeatable(tween(3500, easing = LinearEasing)),
             label = "snowPhase"
         )
         Canvas(Modifier.fillMaxWidth().height(MINI_HEIGHT)) {
