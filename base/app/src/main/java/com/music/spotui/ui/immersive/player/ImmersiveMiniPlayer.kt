@@ -119,6 +119,7 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
             .onGloballyPositioned { PlayerSheet.miniTop = it.boundsInWindow().top }
             .miniPlayerGestures()
             .immersiveGlassSurface(shape, interactionSource = capsuleSource)
+            .background(Color(0xFF1A0A0A).copy(alpha = 0.15f))
             .clip(shape)
             .clickable(interactionSource = capsuleSource, indication = null) { PlayerSheet.show() }
             .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -199,23 +200,36 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
         }
     }
 }
-        // Thin progress line (Prism-style) under the capsule
+        // Christmas progress line — warm red with a gold tip
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(2.dp)
-                .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(1.dp))
-                .background(Color.White.copy(alpha = 0.18f))
+                .height(3.dp)
+                .padding(horizontal = 20.dp)
+                .clip(RoundedCornerShape(1.5.dp))
+                .background(Color(0xFFC41E3A).copy(alpha = 0.25f))
         ) {
             Box(
                 Modifier
                     .fillMaxWidth(progress.value)
-                    .height(2.dp)
-                    .background(Immersive.Text.copy(alpha = 0.85f))
+                    .height(3.dp)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.horizontalGradient(
+                            listOf(Color(0xFFC41E3A), Color(0xFFD4AF37))
+                        )
+                    )
             )
         }
+        // Small festive accent on the left of the capsule
+        Text(
+            text = "🎄",
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 6.dp)
+                .graphicsLayer { alpha = 0.7f },
+            fontSize = 12.sp,
+        )
     }
 
 
