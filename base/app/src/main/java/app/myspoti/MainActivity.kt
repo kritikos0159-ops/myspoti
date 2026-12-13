@@ -376,10 +376,12 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         pipReceiver?.let { runCatching { unregisterReceiver(it) } }
         pipReceiver = null
-        // The process-wide WebView lives in this activity's root while attached:
-        // detach it, or view.parent -> root keeps the destroyed activity (and its
-        // whole view tree) alive for the rest of the playback session.
-        MyspotiRuntime.host.detach(root)
+        // Keep the WebView alive (application context) while music is playing so
+        // background playback continues after the activity is destroyed.
+        val stillPlaying = app.myspoti.host.android.PlaybackService.isRunning
+        if (!stillPlaying) {
+            MyspotiRuntime.host.detach(root)
+        }
         super.onDestroy()
     }
 

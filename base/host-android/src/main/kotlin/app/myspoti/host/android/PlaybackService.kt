@@ -162,7 +162,7 @@ class PlaybackService : MediaBrowserServiceCompat() {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             foreground = false
         }
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     private fun isStop(intent: Intent?): Boolean =
