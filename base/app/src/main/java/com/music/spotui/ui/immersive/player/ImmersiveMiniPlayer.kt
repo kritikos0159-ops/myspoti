@@ -80,7 +80,7 @@ import kotlin.math.abs
 private val GLYPH_SLOT = 40.dp
 private val GLYPH_SIZE = 32.dp
 private val ART_CORNER = 8.dp
-private val MINI_HEIGHT = 56.dp
+private val MINI_HEIGHT = 60.dp
 
 /** How far the capsule is swiped along to change track. */
 private val TRACK_SWIPE_THRESHOLD = 72.dp
