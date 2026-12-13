@@ -34,9 +34,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.music.spotui.data.preferences.LiquidGlassPref
 import com.music.spotui.ui.immersive.Immersive
-
-/** Soft Christmas red tint used by immersive glass surfaces. */
-private val CHRISTMAS_TINT = Color(0xFFC41E3A).copy(alpha = 0.08f)
 import com.music.spotui.ui.immersive.motion.ImmersiveMotion
 import com.music.spotui.ui.immersive.shell.backdrop.Backdrop
 import com.music.spotui.ui.immersive.shell.backdrop.backdrops.LayerBackdrop
@@ -48,6 +45,9 @@ import com.music.spotui.ui.immersive.shell.backdrop.effects.lens
 import com.music.spotui.ui.immersive.shell.backdrop.highlight.Highlight
 import com.music.spotui.ui.immersive.shell.backdrop.shadow.Shadow
 import com.music.spotui.ui.look.rememberReduceMotion
+
+/** Soft Christmas red tint used by immersive glass surfaces. */
+private val CHRISTMAS_TINT = Color(0xFFC41E3A).copy(alpha = 0.08f)
 
 /** Whether Liquid Glass can run here, before the user's own switch is taken into account. */
 enum class LiquidGlassAvailability {

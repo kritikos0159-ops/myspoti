@@ -209,7 +209,6 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
             )
         }
     }
-}
 
         // Snowfall animation over the mini player
         val snowTransition = rememberInfiniteTransition(label = "snow")
