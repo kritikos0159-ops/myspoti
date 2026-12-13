@@ -89,6 +89,7 @@ class MainActivity : AppCompatActivity() {
     private var loginWait: kotlinx.coroutines.Job? = null
     /** The wait ended with a player that never became ready: an error with Try again, not another spinner. */
     private var loginProblem by mutableStateOf(false)
+    private var showingCookie by mutableStateOf(false)
     /** The one-time setup screen (permissions, battery) after signing in. */
     private var setupNeeded by mutableStateOf(false)
     /** In the picture-in-picture window: only the music video (or, with [pipSong], the song card) is drawn. */
@@ -141,7 +142,14 @@ class MainActivity : AppCompatActivity() {
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { showLogin() })
+                            else -> if (showingCookie) {
+                                com.music.spotui.ui.screens.CookieSignInScreen(
+                                    onDone = { showingCookie = false; showLogin() },
+                                    onBack = { showingCookie = false },
+                                )
+                            } else {
+                                WelcomeScreen(onLogin = { showLogin() }, onCookie = { showingCookie = true })
+                            }
                         }
                         // The sign-in page opening (the app's own screen, never a white page) or not coming (an
                         // error with Try again, never a page that stays blank): over whatever is under it.

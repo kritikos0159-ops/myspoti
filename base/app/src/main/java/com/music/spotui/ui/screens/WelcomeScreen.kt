@@ -73,7 +73,7 @@ import kotlin.math.sin
  * the button rise into place one after the other, over a soft green light that drifts.
  */
 @Composable
-fun WelcomeScreen(onLogin: () -> Unit) {
+fun WelcomeScreen(onLogin: () -> Unit, onCookie: () -> Unit = {}) {
     // One entrance per part, a beat apart: logo, name, features, button.
     val parts = remember { List(4) { Animatable(0f) } }
     LaunchedEffect(Unit) {
@@ -136,6 +136,20 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                 ) {
                     Text(stringResource(R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
                         fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                }
+                // Cookie sign-in
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp)
+                        .height(48.dp)
+                        .pressable(0.96f, onClick = onCookie)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.12f)),
+                ) {
+                    Text("Sign in with cookie", color = Color.White, fontFamily = AppSans,
+                        fontWeight = FontWeight.Medium, fontSize = 15.sp)
                 }
                 Text(
                     stringResource(R.string.welcome_privacy),

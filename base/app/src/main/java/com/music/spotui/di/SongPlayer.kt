@@ -69,7 +69,7 @@ object SongPlayer {
      * brings its sound back 2.5 s after the skip, SpotifyPlayer.FADE_BACK_MAX_MS), so the screen
      * shows it again too. Reported: the next song's cover on screen, the old song playing on.
      */
-    private const val SKIP_ANSWERED_MS = 1_800L
+    private const val SKIP_ANSWERED_MS = 1_200L
     /** How long a play has to show up in the page's state before it is sent again. */
     private const val PLAY_CHECK_MS = 2_500L
     /** A resume of an episode that the page did not take is asked for again after that. */
@@ -79,7 +79,7 @@ object SongPlayer {
     /** "Next" taps closer than this are sent as one jump. */
     private const val SKIP_BURST_MS = 350L
     /** Skip commands are at least this far apart; taps in between add up (see [next]). */
-    private const val MIN_SKIP_GAP_MS = 1_200L
+    private const val MIN_SKIP_GAP_MS = 800L
     /** An ad break shorter than this is never shown (see the adPlaying collector). */
     private const val AD_SHOW_AFTER_MS = 1_200L
     /** After a local file starts, engine states this recent still predate the pause. */
