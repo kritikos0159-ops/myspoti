@@ -10,6 +10,16 @@
  */
 package com.music.spotui.ui.immersive.player
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import kotlin.math.sin
+import kotlin.random.Random
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -200,6 +210,31 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
         }
     }
 }
+
+        // Snowfall animation over the mini player
+        val snowTransition = rememberInfiniteTransition(label = "snow")
+        val snowPhase by snowTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing)),
+            label = "snowPhase"
+        )
+        Canvas(Modifier.fillMaxWidth().height(MINI_HEIGHT)) {
+            val flakes = 18
+            for (i in 0 until flakes) {
+                val seed = i * 17
+                val x = ((sin(snowPhase * 6.28f + seed) * 0.15f + 0.5f + (i * 0.07f) % 1f) * size.width)
+                val y = ((snowPhase * 1.4f + i * 0.11f) % 1f) * size.height
+                val sizeFlake = 1.5f + (i % 3) * 0.8f
+                val alpha = 0.25f + (i % 4) * 0.12f
+                drawCircle(
+                    color = Color.White.copy(alpha = alpha),
+                    radius = sizeFlake,
+                    center = Offset(x, y)
+                )
+            }
+        }
+
         // Christmas progress line — warm red with a gold tip
         Box(
             Modifier
