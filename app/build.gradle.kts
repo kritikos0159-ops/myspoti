@@ -770,3 +770,12 @@ tasks.withType<Test>().configureEach {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }
+
+// Force lower compile SDK requirement for CI
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group.startsWith("androidx") || details.requested.group.startsWith("dev.chrisbanes")) {
+            details.useVersion(details.requested.version?.replace("2.10", "2.8") ?: details.requested.version)
+        }
+    }
+}
