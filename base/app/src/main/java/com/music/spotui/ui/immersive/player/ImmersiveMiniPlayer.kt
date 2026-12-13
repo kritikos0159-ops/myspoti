@@ -116,7 +116,7 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
             val dur = com.music.spotui.di.SongPlayer.durationMs
             val pos = com.music.spotui.di.SongPlayer.positionMs
             progress.value = if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else 0f
-            kotlinx.coroutines.delay(500)
+            kotlinx.coroutines.delay(800)
         }
     }
 

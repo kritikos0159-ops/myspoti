@@ -69,9 +69,9 @@ object SongPlayer {
      * brings its sound back 2.5 s after the skip, SpotifyPlayer.FADE_BACK_MAX_MS), so the screen
      * shows it again too. Reported: the next song's cover on screen, the old song playing on.
      */
-    private const val SKIP_ANSWERED_MS = 3_000L
+    private const val SKIP_ANSWERED_MS = 1_800L
     /** How long a play has to show up in the page's state before it is sent again. */
-    private const val PLAY_CHECK_MS = 4_000L
+    private const val PLAY_CHECK_MS = 2_500L
     /** A resume of an episode that the page did not take is asked for again after that. */
     private const val EPISODE_RESUME_CHECK_MS = 2_500L
     /** A timed sleep timer lowers the volume over its last seconds. */
@@ -79,13 +79,13 @@ object SongPlayer {
     /** "Next" taps closer than this are sent as one jump. */
     private const val SKIP_BURST_MS = 350L
     /** Skip commands are at least this far apart; taps in between add up (see [next]). */
-    private const val MIN_SKIP_GAP_MS = 2_000L
+    private const val MIN_SKIP_GAP_MS = 1_200L
     /** An ad break shorter than this is never shown (see the adPlaying collector). */
-    private const val AD_SHOW_AFTER_MS = 2_000L
+    private const val AD_SHOW_AFTER_MS = 1_200L
     /** After a local file starts, engine states this recent still predate the pause. */
     private const val LOCAL_GRACE_MS = 2500L
     /** An answered command's state reaches the app within this (see [reconcile]). */
-    private const val COMMAND_SETTLE_MS = 1_500L
+    private const val COMMAND_SETTLE_MS = 900L
     /** A hold's end is checked this long after it, so the hold is over by then (see [reconcile]). */
     private const val RECONCILE_MARGIN_MS = 100L
     /** The page's state is read again that long at most before the screen is put right. */
