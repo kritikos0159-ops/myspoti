@@ -20,12 +20,12 @@ room {
 
 android {
     namespace = "com.prism.music"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.prism.music"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 72
         versionName = "1.8.9.5"
         vectorDrawables { useSupportLibrary = true }
@@ -231,7 +231,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
-    implementation("androidx.navigation:navigation-compose:2.10.2")
+    implementation("androidx.navigation:navigation-compose:2.8.5")
     implementation("androidx.datastore:datastore-preferences:1.2.1")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     implementation("androidx.palette:palette-ktx:1.0.0")
