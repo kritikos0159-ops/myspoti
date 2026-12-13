@@ -605,9 +605,9 @@ private fun QueueRow(
         if (isCurrent) {
             Spacer(Modifier.width(10.dp))
             Icon(
-                Icons.Rounded.GraphicEq,
+                Icons.Rounded.GraphicEq  // Christmas gold accent available,
                 contentDescription = stringResource(R.string.immersive_queue_now_playing),
-                tint = Immersive.Accent,
+                tint = Color(0xFFD4AF37)  // Christmas gold,
                 modifier = Modifier.size(20.dp),
             )
         }
