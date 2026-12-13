@@ -221,6 +221,7 @@ androidComponents {
 }
 
 dependencies {
+    implementation("androidx.webkit:webkit:1.12.1")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 
     val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
