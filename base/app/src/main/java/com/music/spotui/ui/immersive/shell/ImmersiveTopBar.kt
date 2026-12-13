@@ -303,7 +303,7 @@ fun rememberTopBarCollapse(state: ScrollState, distance: Dp = 40.dp): () -> Floa
 /**
  * One 44 dp icon button for [ImmersiveTopBar]'s `actions` (several share one glass pill).
  *
- * @param tint the glyph colour; [Immersive.Accent] for an active toggle.
+ * @param tint the glyph colour; [Color(0xFFD4AF37) /* Christmas gold */] for an active toggle.
  */
 @Composable
 fun ImmersiveBarAction(
