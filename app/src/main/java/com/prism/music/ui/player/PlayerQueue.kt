@@ -69,6 +69,10 @@ import kotlin.math.roundToInt
 /** The queue, inside the player: now playing, what's next, then autoplay. */
 @Composable
 fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: Modifier = Modifier, onClose: (() -> Unit)? = null) {
+    MoodChipsRow { mood ->
+        // Placeholder for mood-based queue reshape
+        android.util.Log.d("Prism", "Mood selected: $mood")
+    }
     val c = LocalContainer.current
     val pc = c.player
     val queue by pc.queue.collectAsState()
@@ -736,6 +740,25 @@ internal fun QueueRow(
         }
         if (onRemove != null && removeButton) Box(Modifier.size(32.dp).clip(CircleShape).clickable(onClick = onRemove), contentAlignment = Alignment.Center) {
             Icon(PrismIcons.Close, tr(R.string.remove), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+@Composable
+fun MoodChipsRow(onMoodSelected: (String) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+    ) {
+        listOf("Surprise Me", "Energetic", "Chill", "Focus", "Workout", "Late Night").forEach { mood ->
+            androidx.compose.material3.FilterChip(
+                selected = false,
+                onClick = { onMoodSelected(mood.lowercase()) },
+                label = { Text(mood) }
+            )
         }
     }
 }
