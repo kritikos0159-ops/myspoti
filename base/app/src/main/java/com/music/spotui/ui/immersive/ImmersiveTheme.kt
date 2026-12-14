@@ -20,17 +20,19 @@ import com.music.spotui.ui.look.ImmersiveSans
  * accent taken from the playing cover where there is one.
  */
 object Immersive {
-    // Colours — light / white like Prism.
-    val Page: Color get() = Color(0xFFF7F7F8)
-    val Raised: Color get() = Color(0xFFFFFFFF)
-    val Separator = Color.Black.copy(alpha = 0.08f)
-    val Text = Color(0xFF1A1A1A)
-    val TextSecondary = Color(0xFF1A1A1A).copy(alpha = 0.62f)
-    val TextTertiary = Color(0xFF1A1A1A).copy(alpha = 0.40f)
+    private val aurora get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.AURORA
+    // Colours — Aurora is deep navy + cyan/magenta; otherwise light / white like Prism.
+    val Page: Color get() = if (aurora) Color(0xFF0B1020) else Color(0xFFF7F7F8)
+    val Raised: Color get() = if (aurora) Color(0xFF141A2E) else Color(0xFFFFFFFF)
+    val Separator get() = if (aurora) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.08f)
+    val Text get() = if (aurora) Color(0xFFF4F6FF) else Color(0xFF1A1A1A)
+    val TextSecondary get() = if (aurora) Color(0xFFC8D0E8).copy(alpha = 0.78f) else Color(0xFF1A1A1A).copy(alpha = 0.62f)
+    val TextTertiary get() = if (aurora) Color(0xFFC8D0E8).copy(alpha = 0.48f) else Color(0xFF1A1A1A).copy(alpha = 0.40f)
     val Accent: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.ACCENT)
-        ?: com.music.spotui.data.api.SupportReminder.run { if (immersiveAccentChosen) immersiveAccent.color else Color(0xFF7C5CFF) }
-    val GlassFill = Color.White.copy(alpha = 0.92f)
-    val GlassEdge = Color.Black.copy(alpha = 0.08f)
+        ?: if (aurora) Color(0xFF5CE1E6)
+        else com.music.spotui.data.api.SupportReminder.run { if (immersiveAccentChosen) immersiveAccent.color else Color(0xFF7C5CFF) }
+    val GlassFill get() = if (aurora) Color(0xFF1A2240).copy(alpha = 0.86f) else Color.White.copy(alpha = 0.92f)
+    val GlassEdge get() = if (aurora) Color(0xFF5CE1E6).copy(alpha = 0.22f) else Color.Black.copy(alpha = 0.08f)
     /** The red of a destructive swipe, menu entry or confirmation (Leave, Remove, an error). */
     val Destructive = Color(0xFFFF453A)
 

@@ -576,8 +576,13 @@ private fun LookRow() {
             ) {
                 androidx.compose.material3.RadioButton(selected = current == l, onClick = null)
                 Column(Modifier.padding(start = 12.dp)) {
-                    Text(stringResource(if (classic) R.string.look_classic else R.string.look_immersive), color = AppText, fontSize = 15.sp)
-                    Text(stringResource(if (classic) R.string.look_classic_detail else R.string.look_immersive_detail), color = AppMuted, fontSize = 12.sp)
+                    val (title, detail) = when (l) {
+                        com.music.spotui.data.preferences.Look.CLASSIC -> R.string.look_classic to R.string.look_classic_detail
+                        com.music.spotui.data.preferences.Look.IMMERSIVE -> R.string.look_immersive to R.string.look_immersive_detail
+                        com.music.spotui.data.preferences.Look.AURORA -> R.string.look_aurora to R.string.look_aurora_detail
+                    }
+                    Text(stringResource(title), color = AppText, fontSize = 15.sp)
+                    Text(stringResource(detail), color = AppMuted, fontSize = 12.sp)
                 }
             }
         }

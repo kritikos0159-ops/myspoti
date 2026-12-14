@@ -114,6 +114,15 @@ class MainActivity : AppCompatActivity() {
         // under the status bar and handle its inset, otherwise a band of the window's colour sits
         // above their gradient on 14 and older.
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        // Prefer the highest refresh rate the display offers (120 Hz where available).
+        runCatching {
+            val wm = getSystemService(android.content.Context.WINDOW_SERVICE) as android.view.WindowManager
+            val mode = wm.defaultDisplay.supportedModes.maxByOrNull { it.refreshRate }
+            if (mode != null && mode.refreshRate > 60f) {
+                window.attributes = window.attributes.apply { preferredRefreshRate = mode.refreshRate }
+            }
+        }
+
         // The user's rotation choice (portrait by default); changes are applied from the UI below.
         requestedOrientation = orientationFor(resources.configuration)
         signedIn = prefs.getBoolean("LoggedIn", false)
