@@ -174,7 +174,7 @@ fun PhoneFrame(modifier: Modifier = Modifier, content: @Composable BoxScope.() -
 fun LookDemo(look: Look, clock: DemoClock, still: Boolean = false) {
     when (look) {
         Look.CLASSIC -> ClassicDemo(clock)
-        Look.IMMERSIVE -> ImmersiveDemo(clock, still)
+        Look.IMMERSIVE, Look.AURORA -> ImmersiveDemo(clock, still)
     }
 }
 
