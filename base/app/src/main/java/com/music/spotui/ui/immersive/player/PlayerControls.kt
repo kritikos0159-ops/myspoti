@@ -141,6 +141,10 @@ internal fun PlayerScrubber(
             // AutoMix: the mix's stretch in the accent from the moment it is planned, beating while it plays.
             mixZone = { state.mixCue?.zoneOn(state.durationMs, incomingShown = state.blend?.outgoingWords == false) },
             mixColor = Color(0xFFD4AF37),
+            activeColor = if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM)
+                Immersive.Accent else Color.White.copy(alpha = 0.92f),
+            inactiveColor = if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM)
+                Immersive.Accent.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.26f),
         )
         ScrubTimes(frame, scrub, state)
         com.music.spotui.ui.components.PlaybackSpeedNote(LocalPlayerTint.current.copy(alpha = 0.8f), com.music.spotui.ui.immersive.Immersive.Accent,
