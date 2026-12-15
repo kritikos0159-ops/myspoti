@@ -436,7 +436,7 @@ fun ImmersivePlayer(
                             .background(Color.Black.copy(alpha = 0.18f))
                             .then(
                                 if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM)
-                                    Modifier.border(2.dp, Immersive.Accent.copy(alpha = 0.7f), ArtCorner)
+                                    Modifier.border(3.dp, Immersive.Accent.copy(alpha = 0.9f), ArtCorner)
                                 else Modifier
                             )
                             .dragToClose()
@@ -503,6 +503,27 @@ fun ImmersivePlayer(
                         .padding(horizontal = PLAYER_GUTTER)
                         .align(Alignment.CenterHorizontally),
                 ) {
+                    // Lyrics peek: a thin accent strip that opens the panel. Spectrum only for now.
+                    if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM && panel == Panel.NONE) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Immersive.Accent.copy(alpha = 0.18f))
+                                .border(1.dp, Immersive.Accent.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                                .clickable { panel = Panel.LYRICS }
+                                .padding(horizontal = 12.dp),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Text(
+                                text = "Lyrics",
+                                style = Immersive.Caption.copy(fontWeight = FontWeight.Medium),
+                                color = Immersive.Accent,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
                     PlayerControlsBlock(
                         state = state, actions = actions, volume = volume, lyricsOpen = lyricsOpen, queueOpen = queueOpen,
                         showVolume = com.music.spotui.data.preferences.PlayerVolumePref.on,
