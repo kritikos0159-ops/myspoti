@@ -642,6 +642,16 @@ private fun RowScope.PlayerCredits(
                     )
                 }
             }
+            val chip = com.music.spotui.ui.components.qualityChip(sourceLabel)
+            if (chip.isNotBlank() && !state.adPlaying) {
+                Spacer(Modifier.width(6.dp))
+                Box(
+                    Modifier.clip(RoundedCornerShape(8.dp)).background(Immersive.Accent.copy(alpha = 0.85f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(chip, style = Immersive.Caption.copy(fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold), color = Color.Black)
+                }
+            }
         }
         if (!state.adPlaying) {
             // One tap per artist when the song's artists are known; the whole line otherwise.

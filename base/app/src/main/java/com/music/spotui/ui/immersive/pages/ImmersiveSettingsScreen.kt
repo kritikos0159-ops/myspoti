@@ -995,6 +995,7 @@ private fun LookPage(back: () -> Unit) {
                     com.music.spotui.data.preferences.Look.CLASSIC -> R.string.look_classic to R.string.look_classic_detail
                     com.music.spotui.data.preferences.Look.IMMERSIVE -> R.string.look_immersive to R.string.look_immersive_detail
                     com.music.spotui.data.preferences.Look.AURORA -> R.string.look_aurora to R.string.look_aurora_detail
+                    com.music.spotui.data.preferences.Look.SPECTRUM -> R.string.look_spectrum to R.string.look_spectrum_detail
                 }
                 row {
                     ImmersiveChoiceRow(

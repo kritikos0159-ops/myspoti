@@ -133,6 +133,22 @@ fun activeDeviceIcon(): ImageVector {
     }
 }
 
+/** Short quality chip from a source line: "AAC 160", "FLAC", or "" when unknown. */
+fun qualityChip(label: String): String {
+    if (label.isBlank()) return ""
+    val upper = label.uppercase()
+    val name = when {
+        "FLAC" in upper -> "FLAC"
+        "OPUS" in upper -> "OPUS"
+        "VORBIS" in upper || "OGG" in upper -> "OGG"
+        "AAC" in upper -> "AAC"
+        "MP3" in upper || "MPEG" in upper -> "MP3"
+        else -> return ""
+    }
+    val kbps = Regex("""(\d+)\s*kbit""", RegexOption.IGNORE_CASE).find(label)?.groupValues?.get(1)
+    return if (kbps == null) name else "$name $kbps"
+}
+
 /**
  * Where the sound comes from while Myspoti's own player plays a song (an extension's stream: its
  * name and the quality it announced; a download; Spotify's codec and bitrate), shown under the

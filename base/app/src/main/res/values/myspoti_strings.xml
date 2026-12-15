@@ -298,6 +298,8 @@
     <string name="look_immersive_detail">Big artwork, album colours, animated lyrics</string>
     <string name="look_aurora">Aurora</string>
     <string name="look_aurora_detail">Deep navy with cyan and magenta accents, glass and motion</string>
+    <string name="look_spectrum">Spectrum</string>
+    <string name="look_spectrum_detail">Black-violet glass, hot magenta and cyan light, glowing play</string>
     <string name="setup_look_preview">Preview of the %1$s look</string>
     <string name="setup_look_tap_hint">Tap the preview to pause it, swipe to switch</string>
     <string name="setup_look_still_hint">Animations are off on this phone: three still frames</string>

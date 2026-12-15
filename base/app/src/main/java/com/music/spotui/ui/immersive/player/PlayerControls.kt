@@ -308,14 +308,24 @@ private fun TransportGlyph(
             },
         contentAlignment = Alignment.Center,
     ) {
+        val spectrumPlay = size >= 80.dp &&
+            com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM
+        if (spectrumPlay) {
+            Box(
+                Modifier
+                    .size(72.dp)
+                    .clip(CircleShape)
+                    .background(Immersive.Accent),
+            )
+        }
         // Play and pause swap as in the Classic player (the skip glyphs never change).
         com.music.spotui.ui.components.GlyphSwap(icon) { glyph ->
             Icon(
                 imageVector = glyph,
                 contentDescription = contentDescription,
-                tint = Color.White,
+                tint = if (spectrumPlay) Color.Black else Color.White,
                 modifier = Modifier
-                    .size(size)
+                    .size(if (spectrumPlay) 48.dp else size)
                     .then(if (heightScale != 1f) Modifier.graphicsLayer { scaleY = heightScale } else Modifier),
             )
         }

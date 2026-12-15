@@ -575,11 +575,19 @@ private fun LookRow() {
                     .padding(vertical = 8.dp),
             ) {
                 androidx.compose.material3.RadioButton(selected = current == l, onClick = null)
+                val swatch = when (l) {
+                    com.music.spotui.data.preferences.Look.CLASSIC -> Color(0xFF1DB954)
+                    com.music.spotui.data.preferences.Look.IMMERSIVE -> Color(0xFF7C5CFF)
+                    com.music.spotui.data.preferences.Look.AURORA -> Color(0xFF5CE1E6)
+                    com.music.spotui.data.preferences.Look.SPECTRUM -> Color(0xFFFF4DDB)
+                }
+                Box(Modifier.padding(start = 8.dp).size(18.dp).clip(CircleShape).background(swatch))
                 Column(Modifier.padding(start = 12.dp)) {
                     val (title, detail) = when (l) {
                         com.music.spotui.data.preferences.Look.CLASSIC -> R.string.look_classic to R.string.look_classic_detail
                         com.music.spotui.data.preferences.Look.IMMERSIVE -> R.string.look_immersive to R.string.look_immersive_detail
                         com.music.spotui.data.preferences.Look.AURORA -> R.string.look_aurora to R.string.look_aurora_detail
+                        com.music.spotui.data.preferences.Look.SPECTRUM -> R.string.look_spectrum to R.string.look_spectrum_detail
                     }
                     Text(stringResource(title), color = AppText, fontSize = 15.sp)
                     Text(stringResource(detail), color = AppMuted, fontSize = 12.sp)

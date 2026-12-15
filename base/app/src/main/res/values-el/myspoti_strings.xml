@@ -505,6 +505,8 @@
     <string name="look_immersive_detail">Μεγάλο εξώφυλλο, χρώματα του άλμπουμ, κινούμενοι στίχοι</string>
     <string name="look_aurora">Aurora</string>
     <string name="look_aurora_detail">Βαθύ μπλε με κυανό και ματζέντα, γυαλί και κίνηση</string>
+    <string name="look_spectrum">Spectrum</string>
+    <string name="look_spectrum_detail">Μαύρο-βιολετί γυαλί, έντονο ματζέντα και κυανό, φωτεινό play</string>
     <string name="setup_look_preview">Προεπισκόπηση της εμφάνισης «%1$s»</string>
     <string name="setup_look_tap_hint">Πατήστε την προεπισκόπηση για παύση, σύρετε για αλλαγή</string>
     <string name="setup_look_still_hint">Οι κινήσεις είναι απενεργοποιημένες σε αυτό το τηλέφωνο: τρία στατικά καρέ</string>

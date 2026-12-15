@@ -61,7 +61,7 @@ class LookOffer(val onKeep: () -> Unit)
 fun LookStep(onNext: () -> Unit, offer: LookOffer? = null) {
     val context = LocalContext.current
     val look = LocalLook.current
-    val immersive = look == Look.IMMERSIVE
+    val immersive = look != Look.CLASSIC
     val reduceMotion = rememberReduceMotion()
     var paused by remember { mutableStateOf(false) }
     val clock = rememberDemoClock(running = !paused && !reduceMotion)
@@ -73,7 +73,7 @@ fun LookStep(onNext: () -> Unit, offer: LookOffer? = null) {
 
     Box(Modifier.fillMaxSize()) {
         Crossfade(look, animationSpec = tween(350), label = "lookBackdrop") {
-            if (it == Look.IMMERSIVE) {
+            if (it != Look.CLASSIC) {
                 MeshGradientBackground(cyclingMeshPalette(LookMeshPalettes), colorFadeMillis = MESH_CYCLE_MILLIS)
             } else {
                 Box(Modifier.fillMaxSize().background(AppBackground))
@@ -147,8 +147,18 @@ fun LookStep(onNext: () -> Unit, offer: LookOffer? = null) {
     }
 }
 
-private fun Look.nameRes() = if (this == Look.IMMERSIVE) R.string.look_immersive else R.string.look_classic
-private fun Look.detailRes() = if (this == Look.IMMERSIVE) R.string.look_immersive_detail else R.string.look_classic_detail
+private fun Look.nameRes() = when (this) {
+    Look.CLASSIC -> R.string.look_classic
+    Look.IMMERSIVE -> R.string.look_immersive
+    Look.AURORA -> R.string.look_aurora
+    Look.SPECTRUM -> R.string.look_spectrum
+}
+private fun Look.detailRes() = when (this) {
+    Look.CLASSIC -> R.string.look_classic_detail
+    Look.IMMERSIVE -> R.string.look_immersive_detail
+    Look.AURORA -> R.string.look_aurora_detail
+    Look.SPECTRUM -> R.string.look_spectrum_detail
+}
 
 /** "Classic | Immersive", each with a line on what it shows; drawn in the chosen look. */
 @Composable

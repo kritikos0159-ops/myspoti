@@ -413,4 +413,5 @@ val LocalPageSettled = androidx.compose.runtime.staticCompositionLocalOf<android
 @Composable
 internal fun isImmersive(): Boolean =
     com.music.spotui.ui.look.LocalLook.current == com.music.spotui.data.preferences.Look.IMMERSIVE ||
-        com.music.spotui.ui.look.LocalLook.current == com.music.spotui.data.preferences.Look.AURORA
+        com.music.spotui.ui.look.LocalLook.current == com.music.spotui.data.preferences.Look.AURORA ||
+        com.music.spotui.ui.look.LocalLook.current == com.music.spotui.data.preferences.Look.SPECTRUM
