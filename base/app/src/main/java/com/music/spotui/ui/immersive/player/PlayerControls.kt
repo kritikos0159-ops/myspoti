@@ -49,6 +49,8 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
@@ -141,9 +143,11 @@ internal fun PlayerScrubber(
             // AutoMix: the mix's stretch in the accent from the moment it is planned, beating while it plays.
             mixZone = { state.mixCue?.zoneOn(state.durationMs, incomingShown = state.blend?.outgoingWords == false) },
             mixColor = Color(0xFFD4AF37),
-            activeColor = if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM)
+            activeColor = if (com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.CLASSIC &&
+                com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.IMMERSIVE)
                 Immersive.Accent else Color.White.copy(alpha = 0.92f),
-            inactiveColor = if (com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM)
+            inactiveColor = if (com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.CLASSIC &&
+                com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.IMMERSIVE)
                 Immersive.Accent.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.26f),
         )
         ScrubTimes(frame, scrub, state)
@@ -314,12 +318,22 @@ private fun TransportGlyph(
     ) {
         val spectrumPlay = size >= 80.dp &&
             com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM
+        val darkLook = com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.CLASSIC &&
+            com.music.spotui.data.preferences.LookPref.look != com.music.spotui.data.preferences.Look.IMMERSIVE
         if (spectrumPlay) {
             Box(
                 Modifier
                     .size(72.dp)
                     .clip(CircleShape)
                     .background(Immersive.Accent),
+            )
+        } else if (darkLook && size >= 80.dp) {
+            // Squared-style glass disc for the play button on dark looks.
+            Box(
+                Modifier
+                    .size(78.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.16f)),
             )
         }
         // Play and pause swap as in the Classic player (the skip glyphs never change).
