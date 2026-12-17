@@ -38,9 +38,8 @@ object StarryNightPref {
         synchronized(this) {
             if (initialized) return
             val p = prefs(context)
-            LookMigration.run(p)
             _extra.value = p.getBoolean(KEY_ENABLED, false)
-            _enabled.value = _extra.value || Look.fromKey(p.getString("look", null)) == Look.STARRY_NIGHT
+            _enabled.value = _extra.value || Look.of(p.getString("look", null)) == Look.STARRY_NIGHT
             _shootingStars.value = p.getBoolean(KEY_SHOOTING_STARS, true)
             initialized = true
         }

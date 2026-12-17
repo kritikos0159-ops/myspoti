@@ -421,6 +421,9 @@ object LyricsTimingPref {
 
     private fun prefs() = com.music.spotui.di.Graph.app.getSharedPreferences(PREF, android.content.Context.MODE_PRIVATE)
 }
+
+/** Block playback ads (Spotify and YouTube Music). On by default. */
+object AdBlockPref {
     private const val KEY = "block_playback_ads"
     var on by androidx.compose.runtime.mutableStateOf(prefs(com.music.spotui.di.Graph.app).getBoolean(KEY, true))
         private set
