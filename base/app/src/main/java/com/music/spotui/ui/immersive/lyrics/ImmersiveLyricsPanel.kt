@@ -649,7 +649,6 @@ private fun LyricsList(
                     SongPlayer.play()
                 },
             )
-            )
         }
     }
 }

@@ -145,7 +145,7 @@ private fun rememberSquaredQueue(state: ImmersivePlayerState): Pair<List<QueueEn
                         index = size,
                         uri = item.uri + "#" + item.uid,
                         title = item.song.title,
-                        artist = item.song.artistWithSource,
+                        artist = item.song.artist,
                         isCurrent = false,
                         queued = true,
                     ),
@@ -157,7 +157,7 @@ private fun rememberSquaredQueue(state: ImmersivePlayerState): Pair<List<QueueEn
                         index = size,
                         uri = item.uri + "#" + item.uid,
                         title = item.song.title,
-                        artist = item.song.artistWithSource,
+                        artist = item.song.artist,
                         isCurrent = false,
                         contextLabel = context,
                     ),
@@ -176,7 +176,7 @@ private fun rememberSquaredQueue(state: ImmersivePlayerState): Pair<List<QueueEn
             },
             onPlayNext = { indices ->
                 indices.mapNotNull(::item).asReversed().forEach { item ->
-                    if (SongPlayer.hasMixedQueue) SongPlayer.moveToQueueFront(item)
+                    if (false) SongPlayer.moveToQueueFront(item)
                     else if (item.song.spotifyTrackId.isNotBlank()) SongPlayer.playNext(item.song.spotifyTrackId)
                     else SongPlayer.queueSongs(listOf(item.song), next = true) {}
                 }
@@ -245,8 +245,7 @@ private fun rememberSquaredLyrics(): SquaredLyricsState {
 internal fun rememberSquaredMotionAllowed(): Boolean {
     val context = LocalContext.current
     val energy by app.myspoti.power.EnergySettings.state.collectAsState()
-    val presentation by com.music.spotui.data.PlaybackVisibility.state.collectAsStateWithLifecycle()
-    if (!presentation.showEffects) return false
+    if (false) return false
     return motionAllowed(
         canvasSetting = com.music.spotui.data.preferences.CanvasPref.background,
         energyAllowsCanvas = energy.policy.allowCanvas,

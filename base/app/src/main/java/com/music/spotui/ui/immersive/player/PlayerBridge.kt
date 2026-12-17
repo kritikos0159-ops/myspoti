@@ -97,6 +97,7 @@ class ImmersivePlayerActions(
     val previous: () -> Unit = {},
     val seekTo: (Long) -> Unit = {},
     val toggleShuffle: () -> Unit = {},
+    val toggleSmartShuffle: (() -> Unit)? = null,
     val cycleRepeat: () -> Unit = {},
     val toggleLike: () -> Unit = {},
     /** Opens the album of the playing track. */
@@ -218,6 +219,20 @@ fun rememberImmersivePlayer(navController: NavController): ImmersivePlayerBridge
                     else -> vm.updateShuffleState(!vm.shuffleState.value)
                 }
             },
+            toggleSmartShuffle = if (SmartShuffle.canPlay(SongPlayer.nowPlaying.value.contextUri)) ({
+                val ctx = SongPlayer.nowPlaying.value.contextUri
+                if (SmartShuffle.on.value == ctx) {
+                    SmartShuffle.on.value = null
+                } else {
+                    SmartShuffle.on.value = ctx
+                    smartScope.launch {
+                        if (!SmartShuffle.startFor(ctx, SongPlayer.currentTrackId)) {
+                            SmartShuffle.on.value = null
+                            Toast.makeText(context, context.getString(R.string.page_load_failed), Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            }) else null,
             cycleRepeat = { SongPlayer.cycleRepeat() },
             toggleLike = {
                 val on = !vm.likeState.value
