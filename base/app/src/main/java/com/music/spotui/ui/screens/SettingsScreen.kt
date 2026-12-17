@@ -209,6 +209,20 @@ fun SettingsScreen(navController: NavController) {
                 checked = headsetSkip,
                 onChecked = { headsetSkip = it; app.myspoti.host.android.PlaybackService.setSkipsOnEpisodes(ctx, it) },
             )
+            var adBlock by remember { mutableStateOf(com.music.spotui.data.preferences.AdBlockPref.on) }
+            OptionRow(
+                label = "Block playback ads",
+                detail = "Skip Spotify and YouTube Music ads at the source",
+                checked = adBlock,
+                onChecked = { adBlock = it; com.music.spotui.data.preferences.AdBlockPref.set(ctx, it) },
+            )
+            var lossless by remember { mutableStateOf(com.music.spotui.data.preferences.LosslessPref.on) }
+            OptionRow(
+                label = "Lossless / HiFi",
+                detail = "Prefer FLAC when a SpotiFLAC source has it",
+                checked = lossless,
+                onChecked = { lossless = it; com.music.spotui.data.preferences.LosslessPref.set(ctx, it) },
+            )
             // What other devices see of this phone, and a Jam joined here.
             Section(R.string.settings_section_connect)
             // Songs an extension streams, played by Spotify too (unheard): counted there, seen by Connect.
