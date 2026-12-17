@@ -330,6 +330,16 @@ fun SettingsScreen(navController: NavController) {
                 checked = com.music.spotui.data.preferences.LyricsKeepAwakePref.on,
                 onChecked = { com.music.spotui.data.preferences.LyricsKeepAwakePref.set(ctx, it) },
             )
+            // Per-song timing: long-press a line to resync; global nudge here.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Lyrics timing", color = AppText, fontSize = 15.sp)
+                    Text("Long-press a line to resync it. Use +/− for a global nudge.", color = AppMuted, fontSize = 12.sp)
+                }
+            }
             // The song in Latin letters under its lines, when the lyrics carry one (as in the lyrics' menu).
             OptionRow(
                 label = stringResource(R.string.lyrics_romanization),

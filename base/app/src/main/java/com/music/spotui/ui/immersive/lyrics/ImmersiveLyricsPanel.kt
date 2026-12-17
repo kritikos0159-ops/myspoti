@@ -473,7 +473,13 @@ private fun LyricsList(
     val noteMeasurer = rememberTextMeasurer(cacheSize = 16)
 
     val activeRow by remember(rows, isSynced) {
-        derivedStateOf { if (!isSynced) -1 else activeRow(rows, clock.longValue) }
+        derivedStateOf {
+            if (!isSynced) -1 else {
+                val key = SongPlayer.currentTrackId ?: ""
+                val offset = com.music.spotui.data.preferences.LyricsTimingPref.get(key)
+                activeRow(rows, clock.longValue - offset)
+            }
+        }
     }
     // Where the panel is heading, which is a beat ahead of where the singing is. Movement that
     // starts on the downbeat arrives after it; started during the run-up, the words are under
@@ -620,10 +626,15 @@ private fun LyricsList(
                         haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                         noteOpen = n
                     }
-                } ?: row.sourceIndex.takeIf { it >= 0 && !row.isGap }?.let { line ->
+                } ?: row.sourceIndex.takeIf { it >= 0 && !row.isGap && row.timeMs > 0L }?.let { _ ->
                     {
+                        // Tap-to-resync: align this line with the current position.
                         haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                        vm.startSelecting(line)
+                        val key = SongPlayer.currentTrackId ?: return@let
+                        val now = SongPlayer.getCurrentPosition()
+                        val offset = (now - row.timeMs).toInt().coerceIn(-5000, 5000)
+                        com.music.spotui.data.preferences.LyricsTimingPref.set(key, offset)
+                        android.widget.Toast.makeText(context, "Lyrics resynced (${offset}ms)", android.widget.Toast.LENGTH_SHORT).show()
                     }
                 },
                 selected = picked?.let { row.sourceIndex in it } == true,
@@ -637,6 +648,7 @@ private fun LyricsList(
                     SongPlayer.seekTo(timeMs)
                     SongPlayer.play()
                 },
+            )
             )
         }
     }

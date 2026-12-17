@@ -402,8 +402,25 @@ object SongPipPref {
     }
 }
 
-/** Block playback ads (Spotify and YouTube Music). On by default. */
-object AdBlockPref {
+/** Per-song lyrics timing offset in ms. Positive = lyrics later. */
+object LyricsTimingPref {
+    private const val PREF = "lyrics_timing"
+    private const val LIMIT = 5000
+
+    fun get(trackKey: String): Int =
+        prefs().getInt(trackKey, 0)
+
+    fun set(trackKey: String, ms: Int) {
+        val value = ms.coerceIn(-LIMIT, LIMIT)
+        val edit = prefs().edit()
+        if (value == 0) edit.remove(trackKey) else edit.putInt(trackKey, value)
+        edit.apply()
+    }
+
+    fun adjust(trackKey: String, delta: Int) = set(trackKey, get(trackKey) + delta)
+
+    private fun prefs() = com.music.spotui.di.Graph.app.getSharedPreferences(PREF, android.content.Context.MODE_PRIVATE)
+}
     private const val KEY = "block_playback_ads"
     var on by androidx.compose.runtime.mutableStateOf(prefs(com.music.spotui.di.Graph.app).getBoolean(KEY, true))
         private set
