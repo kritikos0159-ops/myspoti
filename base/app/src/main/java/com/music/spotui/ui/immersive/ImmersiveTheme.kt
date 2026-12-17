@@ -22,14 +22,26 @@ import com.music.spotui.ui.look.ImmersiveSans
 object Immersive {
     private val aurora get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.AURORA
     private val spectrum get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPECTRUM
+    private val starry get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.STARRY_NIGHT
+    private val glassify get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.GLASSIFY
+    private val liquid get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.LIQUID_MUSIC
+    private val spotifusion get() = com.music.spotui.data.preferences.LookPref.look == com.music.spotui.data.preferences.Look.SPOTIFUSION
     // Colours — Aurora is deep navy; Spectrum is black with hot rainbow accents; otherwise light.
     val Page: Color get() = when {
         spectrum -> Color(0xFF07040E)
+        starry -> Color(0xFF0A1422)
+        glassify -> Color(0xFF0C1018)
+        liquid -> Color(0xFF000000)
+        spotifusion -> Color(0xFF121212)
         aurora -> Color(0xFF0B1020)
         else -> Color(0xFFF7F7F8)
     }
     val Raised: Color get() = when {
         spectrum -> Color(0xFF1A0B2E)
+        starry -> Color(0xFF152238)
+        glassify -> Color(0xFF1A2230)
+        liquid -> Color(0xFF111111)
+        spotifusion -> Color(0xFF181818)
         aurora -> Color(0xFF141A2E)
         else -> Color(0xFFFFFFFF)
     }
@@ -38,30 +50,50 @@ object Immersive {
         aurora -> Color.White.copy(alpha = 0.08f)
         else -> Color.Black.copy(alpha = 0.08f)
     }
-    val Text get() = if (aurora || spectrum) Color(0xFFFFF7FF) else Color(0xFF1A1A1A)
+    val Text get() = if (aurora || spectrum || starry || glassify || liquid || spotifusion) Color(0xFFFFF7FF) else Color(0xFF1A1A1A)
     val TextSecondary get() = when {
         spectrum -> Color(0xFFE7D4FF).copy(alpha = 0.82f)
+        starry -> Color(0xFFE6D9A8).copy(alpha = 0.78f)
+        liquid -> Color.White.copy(alpha = 0.72f)
+        spotifusion -> Color.White.copy(alpha = 0.7f)
+        glassify -> Color.White.copy(alpha = 0.75f)
         aurora -> Color(0xFFC8D0E8).copy(alpha = 0.78f)
         else -> Color(0xFF1A1A1A).copy(alpha = 0.62f)
     }
     val TextTertiary get() = when {
         spectrum -> Color(0xFFE7D4FF).copy(alpha = 0.5f)
+        starry -> Color(0xFFE6D9A8).copy(alpha = 0.45f)
+        liquid -> Color.White.copy(alpha = 0.45f)
+        spotifusion -> Color.White.copy(alpha = 0.45f)
+        glassify -> Color.White.copy(alpha = 0.45f)
         aurora -> Color(0xFFC8D0E8).copy(alpha = 0.48f)
         else -> Color(0xFF1A1A1A).copy(alpha = 0.40f)
     }
     val Accent: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.ACCENT)
         ?: when {
             spectrum -> Color(0xFFFF4DDB)
+            starry -> Color(0xFFE6D9A8)
+            glassify -> Color(0xFF85B7EB)
+            liquid -> Color(0xFFFF3B30)
+            spotifusion -> Color(0xFF1DB954)
             aurora -> Color(0xFF5CE1E6)
             else -> com.music.spotui.data.api.SupportReminder.run { if (immersiveAccentChosen) immersiveAccent.color else Color(0xFF7C5CFF) }
         }
     val GlassFill get() = when {
         spectrum -> Color(0xFF2A1048).copy(alpha = 0.88f)
+        starry -> Color(0xFF152238).copy(alpha = 0.86f)
+        glassify -> Color(0xFF1A2230).copy(alpha = 0.7f)
+        liquid -> Color(0xFF1A1A1A).copy(alpha = 0.9f)
+        spotifusion -> Color(0xFF282828).copy(alpha = 0.92f)
         aurora -> Color(0xFF1A2240).copy(alpha = 0.86f)
         else -> Color.White.copy(alpha = 0.92f)
     }
     val GlassEdge get() = when {
         spectrum -> Color(0xFFFF4DDB).copy(alpha = 0.55f)
+        starry -> Color(0xFFE6D9A8).copy(alpha = 0.35f)
+        glassify -> Color.White.copy(alpha = 0.25f)
+        liquid -> Color(0xFFFF3B30).copy(alpha = 0.4f)
+        spotifusion -> Color(0xFF1DB954).copy(alpha = 0.4f)
         aurora -> Color(0xFF5CE1E6).copy(alpha = 0.22f)
         else -> Color.Black.copy(alpha = 0.08f)
     }

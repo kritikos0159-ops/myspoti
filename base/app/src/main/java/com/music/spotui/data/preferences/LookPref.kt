@@ -9,9 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** The two looks. [CLASSIC] is the default, so nothing changes for anyone who has not chosen. */
+/** The looks. [CLASSIC] is the default. */
 enum class Look {
-    CLASSIC, IMMERSIVE, AURORA, SPECTRUM;
+    CLASSIC, IMMERSIVE, AURORA, SPECTRUM,
+    STARRY_NIGHT, GLASSIFY, LIQUID_MUSIC, SPOTIFUSION;
 
     companion object {
         fun of(name: String?): Look = entries.firstOrNull { it.name == name } ?: CLASSIC

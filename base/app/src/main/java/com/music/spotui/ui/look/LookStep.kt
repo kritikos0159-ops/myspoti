@@ -152,12 +152,20 @@ private fun Look.nameRes() = when (this) {
     Look.IMMERSIVE -> R.string.look_immersive
     Look.AURORA -> R.string.look_aurora
     Look.SPECTRUM -> R.string.look_spectrum
+    Look.STARRY_NIGHT -> R.string.look_starry
+    Look.GLASSIFY -> R.string.look_glassify
+    Look.LIQUID_MUSIC -> R.string.look_liquid
+    Look.SPOTIFUSION -> R.string.look_spotifusion
 }
 private fun Look.detailRes() = when (this) {
     Look.CLASSIC -> R.string.look_classic_detail
     Look.IMMERSIVE -> R.string.look_immersive_detail
     Look.AURORA -> R.string.look_aurora_detail
     Look.SPECTRUM -> R.string.look_spectrum_detail
+    Look.STARRY_NIGHT -> R.string.look_starry_detail
+    Look.GLASSIFY -> R.string.look_glassify_detail
+    Look.LIQUID_MUSIC -> R.string.look_liquid_detail
+    Look.SPOTIFUSION -> R.string.look_spotifusion_detail
 }
 
 /** "Classic | Immersive", each with a line on what it shows; drawn in the chosen look. */

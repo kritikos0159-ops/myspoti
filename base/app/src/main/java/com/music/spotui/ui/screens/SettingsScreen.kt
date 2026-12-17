@@ -580,6 +580,10 @@ private fun LookRow() {
                     com.music.spotui.data.preferences.Look.IMMERSIVE -> Color(0xFF7C5CFF)
                     com.music.spotui.data.preferences.Look.AURORA -> Color(0xFF5CE1E6)
                     com.music.spotui.data.preferences.Look.SPECTRUM -> Color(0xFFFF4DDB)
+                    com.music.spotui.data.preferences.Look.STARRY_NIGHT -> Color(0xFFE6D9A8)
+                    com.music.spotui.data.preferences.Look.GLASSIFY -> Color(0xFF85B7EB)
+                    com.music.spotui.data.preferences.Look.LIQUID_MUSIC -> Color(0xFFFF3B30)
+                    com.music.spotui.data.preferences.Look.SPOTIFUSION -> Color(0xFF1DB954)
                 }
                 Box(Modifier.padding(start = 8.dp).size(18.dp).clip(CircleShape).background(swatch))
                 Column(Modifier.padding(start = 12.dp)) {
@@ -588,6 +592,10 @@ private fun LookRow() {
                         com.music.spotui.data.preferences.Look.IMMERSIVE -> R.string.look_immersive to R.string.look_immersive_detail
                         com.music.spotui.data.preferences.Look.AURORA -> R.string.look_aurora to R.string.look_aurora_detail
                         com.music.spotui.data.preferences.Look.SPECTRUM -> R.string.look_spectrum to R.string.look_spectrum_detail
+                        com.music.spotui.data.preferences.Look.STARRY_NIGHT -> R.string.look_starry to R.string.look_starry_detail
+                        com.music.spotui.data.preferences.Look.GLASSIFY -> R.string.look_glassify to R.string.look_glassify_detail
+                        com.music.spotui.data.preferences.Look.LIQUID_MUSIC -> R.string.look_liquid to R.string.look_liquid_detail
+                        com.music.spotui.data.preferences.Look.SPOTIFUSION -> R.string.look_spotifusion to R.string.look_spotifusion_detail
                     }
                     Text(stringResource(title), color = AppText, fontSize = 15.sp)
                     Text(stringResource(detail), color = AppMuted, fontSize = 12.sp)

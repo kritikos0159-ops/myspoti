@@ -996,6 +996,10 @@ private fun LookPage(back: () -> Unit) {
                     com.music.spotui.data.preferences.Look.IMMERSIVE -> R.string.look_immersive to R.string.look_immersive_detail
                     com.music.spotui.data.preferences.Look.AURORA -> R.string.look_aurora to R.string.look_aurora_detail
                     com.music.spotui.data.preferences.Look.SPECTRUM -> R.string.look_spectrum to R.string.look_spectrum_detail
+                    com.music.spotui.data.preferences.Look.STARRY_NIGHT -> R.string.look_starry to R.string.look_starry_detail
+                    com.music.spotui.data.preferences.Look.GLASSIFY -> R.string.look_glassify to R.string.look_glassify_detail
+                    com.music.spotui.data.preferences.Look.LIQUID_MUSIC -> R.string.look_liquid to R.string.look_liquid_detail
+                    com.music.spotui.data.preferences.Look.SPOTIFUSION -> R.string.look_spotifusion to R.string.look_spotifusion_detail
                 }
                 row {
                     ImmersiveChoiceRow(

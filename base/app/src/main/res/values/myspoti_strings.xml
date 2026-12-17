@@ -300,6 +300,14 @@
     <string name="look_aurora_detail">Deep navy with cyan and magenta accents, glass and motion</string>
     <string name="look_spectrum">Spectrum</string>
     <string name="look_spectrum_detail">Black-violet glass, hot magenta and cyan light, glowing play</string>
+    <string name="look_starry">Starry Night</string>
+    <string name="look_starry_detail">Deep navy sky with twinkling stars and warm starlight gold</string>
+    <string name="look_glassify">Glassify</string>
+    <string name="look_glassify_detail">Translucent frosted glass with specular borders and ambient backdrop</string>
+    <string name="look_liquid">LiquidMusic</string>
+    <string name="look_liquid_detail">Pure black, bold titles and a red accent</string>
+    <string name="look_spotifusion">Spotifusion</string>
+    <string name="look_spotifusion_detail">Spotify green on dark cards</string>
     <string name="setup_look_preview">Preview of the %1$s look</string>
     <string name="setup_look_tap_hint">Tap the preview to pause it, swipe to switch</string>
     <string name="setup_look_still_hint">Animations are off on this phone: three still frames</string>
