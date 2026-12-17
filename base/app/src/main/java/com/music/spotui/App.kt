@@ -127,23 +127,27 @@ fun App() {
         // Before the Scaffold, in a group of its own: the nav host keeps its place when the
         // window grows or shrinks past the threshold (back stack and pages kept).
         if (large && !immersive) com.music.spotui.ui.navigation.MainNavigationRail(navController)
-        Scaffold(
-            modifier = Modifier.weight(1f),
-            bottomBar = {
-                if (!immersive) MainBottomNavigation(navController)
+        if (immersive) {
+            // Squared player and shell for the Immersive look.
+            com.music.spotui.ui.immersive.squared.SquaredShell(navController, Modifier.fillMaxSize()) {
+                Scaffold(modifier = Modifier.fillMaxSize(), containerColor = androidx.compose.ui.graphics.Color.Transparent) {
+                    MyNavHost(navHostController = navController)
+                }
             }
-        ) {
-            MyNavHost(
-                navHostController = navController,
-                // Immersive: each page marks its own list as what the glass bars blur (a source on
-                // the whole host would hold the pages' own top bars too).
-                modifier = if (immersive) Modifier.background(com.music.spotui.ui.immersive.Immersive.Page) else Modifier,
-            )
+        } else {
+            Scaffold(
+                modifier = Modifier.weight(1f),
+                bottomBar = {
+                    if (!immersive) MainBottomNavigation(navController)
+                }
+            ) {
+                MyNavHost(
+                    navHostController = navController,
+                    modifier = Modifier,
+                )
+            }
+            com.music.spotui.ui.navigation.PlayerOverlay(navController)
         }
-      }
-        if (immersive) ImmersiveShell(navController)
-        // Over the pages and the bottom bar: pulling it down shows them, already in place.
-        else com.music.spotui.ui.navigation.PlayerOverlay(navController)
         // "Not interested" and its Undo, over the pages and the players.
         com.music.spotui.ui.components.HiddenSongUndo()
         // A sponsor read skipped in a podcast (SponsorBlock), and its Undo.
